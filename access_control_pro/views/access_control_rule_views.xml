@@ -47,7 +47,7 @@
                                 <list editable="bottom">
                                     <field name="hide" widget="boolean_toggle"/>
                                     <field name="name"/>
-                                    <field name="string"/>
+                                    <field name="label"/>
                                     <field name="button_type" optional="show"/>
                                     <field name="view_type" optional="show"/>
                                 </list>

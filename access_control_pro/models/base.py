@@ -217,7 +217,8 @@ class Base(models.AbstractModel):
 
     def write(self, vals):
         restrictions = self._acp_restrictions()
-        if restrictions and ("edit" in restrictions["strict"]["flags"] or "readonly_all" in restrictions["strict"]["flags"]):
+        strict_flags = restrictions["strict"]["flags"] if restrictions else ()
+        if "edit" in strict_flags or "readonly_all" in strict_flags:
             self._acp_deny(self.env._("You are not allowed to modify these records."))
         return super().write(vals)
 

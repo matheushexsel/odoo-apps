@@ -104,7 +104,9 @@ class AccessControlRule(models.Model):
     def _check_protected_model(self):
         for rule in self:
             if rule.model_name in PROTECTED_MODELS:
-                raise ValidationError(self.env._("Access Control Pro rules cannot restrict their own configuration models."))
+                raise ValidationError(
+                    self.env._("Access Control Pro rules cannot restrict their own configuration models.")
+                )
 
     @api.constrains("group_ids", "exempt_group_ids")
     def _check_groups(self):
@@ -260,7 +262,7 @@ class AccessControlRule(models.Model):
                     continue
                 found[name] = {
                     "name": name,
-                    "string": node.get("string") or node.get("title") or node.get("help") or "",
+                    "label": node.get("string") or node.get("title") or node.get("help") or "",
                     "button_type": node.get("type") or "object",
                     "view_type": view_type,
                 }
@@ -331,7 +333,7 @@ class AccessControlRuleButton(models.Model):
         help="Value of the 'name' attribute of the button in the view "
         "(the method or action it triggers).",
     )
-    string = fields.Char(string="Label")
+    label = fields.Char(string="Label")
     button_type = fields.Char(string="Type")
     view_type = fields.Char(string="Found In")
     hide = fields.Boolean(string="Hide", default=True)

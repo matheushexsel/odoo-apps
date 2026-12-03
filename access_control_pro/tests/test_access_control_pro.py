@@ -10,6 +10,8 @@ class TestAccessControlPro(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # rules already present in the database must not interfere with the assertions
+        cls.env["access.control.rule"].search([]).write({"active": False})
         cls.group_user = cls.env.ref("base.group_user")
         cls.group_partner_manager = cls.env.ref("base.group_partner_manager")
         cls.group_export = cls.env.ref("base.group_allow_export")
@@ -205,3 +207,80 @@ class TestAccessControlPro(TransactionCase):
                 "rule_id": self.rule.id,
                 "field_id": self.env["ir.model.fields"]._get("res.partner", "name").id,
             })
+
+    def test_hide_import_attribute(self):
+        self.rule.hide_import = True
+        self.assertEqual(self._arch(self.user, "list").get("import"), "0")
+        self.assertEqual(self._arch(self.user, "kanban").get("import"), "0")
+
+    def test_search_view_only_hides(self):
+        view = self.env["ir.ui.view"].create({
+            "name": "acp partner search",
+            "model": "res.partner",
+            "type": "search",
+            "arch": "<search><field name='phone'/><field name='website'/></search>",
+        })
+        root = etree.fromstring(self.env["res.partner"].with_user(self.user).get_view(view.id, "search")["arch"])
+        self.assertEqual(root.xpath("//field[@name='website']")[0].get("invisible"), "True")
+        self.assertIsNone(root.xpath("//field[@name='phone']")[0].get("readonly"))
+
+    def test_kanban_view(self):
+        view = self.env["ir.ui.view"].create({
+            "name": "acp partner kanban",
+            "model": "res.partner",
+            "type": "kanban",
+            "arch": """<kanban><templates><t t-name="card">
+                <field name="name"/><field name="phone"/><field name="website"/>
+                <button name="create_company" type="object" string="X"/>
+            </t></templates></kanban>""",
+        })
+        root = etree.fromstring(self.env["res.partner"].with_user(self.user).get_view(view.id, "kanban")["arch"])
+        self.assertEqual(root.get("create"), "0")
+        self.assertEqual(root.xpath("//field[@name='phone']")[0].get("readonly"), "True")
+        self.assertEqual(root.xpath("//field[@name='website']")[0].get("invisible"), "True")
+        self.assertEqual(root.xpath("//button[@name='create_company']")[0].get("invisible"), "True")
+
+    def test_nested_view_of_another_model(self):
+        users_model = self.env["ir.model"]._get("res.users")
+        login_field = self.env["ir.model.fields"]._get("res.users", "login")
+        self.env["access.control.rule"].create({
+            "name": "Users nested",
+            "model_id": users_model.id,
+            "group_ids": [(6, 0, [self.group_user.id])],
+            "hide_create": True,
+            "hide_delete": True,
+            "field_line_ids": [(0, 0, {"field_id": login_field.id, "readonly": True})],
+        })
+        view = self.env["ir.ui.view"].create({
+            "name": "acp company form",
+            "model": "res.company",
+            "type": "form",
+            "arch": """<form><sheet>
+                <field name="name"/>
+                <field name="user_ids"><list><field name="login"/><field name="phone"/></list></field>
+            </sheet></form>""",
+        })
+        root = etree.fromstring(self.env["res.company"].with_user(self.user).get_view(view.id, "form")["arch"])
+        # res.company has no rule: the form root is untouched by the module
+        # (Odoo itself may set create="False" from the ACLs)
+        self.assertNotEqual(root.get("create"), "0")
+        nested = root.xpath("//field[@name='user_ids']/list")[0]
+        self.assertEqual(nested.get("create"), "0")
+        self.assertEqual(nested.get("delete"), "0")
+        self.assertEqual(nested.xpath("field[@name='login']")[0].get("readonly"), "True")
+        # res.partner's "phone" rule must not leak into the res.users sub-view
+        self.assertIsNone(nested.xpath("field[@name='phone']")[0].get("readonly"))
+
+    def test_get_views_marks_nested_fields_readonly(self):
+        result = self.env["res.partner"].with_user(self.user).get_views([(False, "form"), (False, "list")])
+        self.assertTrue(result["models"]["res.partner"]["fields"]["phone"]["readonly"])
+
+    def test_user_without_rules_gets_untouched_views(self):
+        other = self.env["res.users"].create({
+            "name": "ACP Portal-ish", "login": "acp_other",
+            "group_ids": [(6, 0, [self.group_user.id])],
+        })
+        self.rule.write({"group_ids": [(6, 0, [self.group_partner_manager.id])]})
+        root = self._arch(other)
+        self.assertNotEqual(root.get("create"), "0")
+        self.assertEqual(self._arch(self.user).get("create"), "0")

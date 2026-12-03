@@ -17,7 +17,7 @@ No Studio, no XML, no code. Works on Odoo Community and Enterprise.
     "category": "Extra Tools",
     "author": "Matheus Hexsel",
     "website": "https://github.com/matheushexsel/odoomodules",
-    "support": "matheus@avalancheesports.com.br",
+    "support": "support@example.com",
     "license": "OPL-1",
     "price": 129.0,
     "currency": "USD",
