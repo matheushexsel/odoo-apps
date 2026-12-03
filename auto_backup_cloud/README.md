@@ -44,7 +44,10 @@ python3 odoo-bin -d <db> --addons-path=addons,/path/to/odoo-apps \
   -i auto_backup_cloud --test-enable --test-tags /auto_backup_cloud --stop-after-init
 ```
 
-35 tests: encryption round-trips and tamper detection, local/SFTP/S3
-destinations (SFTP with a fake client, S3 with moto), backup engine, rotation,
-scheduling, notifications, download controller and a real restore into a new
-database (dropped afterwards).
+53 tests: encryption round-trips and tamper detection, local/SFTP/S3
+destinations (SFTP against a real in-process paramiko server with password and
+key authentication, S3 with moto), backup engine, rotation with mixed formats,
+scheduling (including failures that must not loop), notifications, access
+rights, pt_BR translation, download controller and real restores into a new
+database for both the zip and the pg_dump formats, also with database listing
+disabled (dropped afterwards).
