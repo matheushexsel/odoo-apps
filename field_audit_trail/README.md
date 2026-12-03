@@ -21,7 +21,15 @@ fields you choose. No Studio, no XML, no code.
 - Multi-company record rules on logs and changes.
 - Flat **Changes** view (one line per field) with list, pivot and graph.
 - Two groups: *Audit Trail / Viewer* and *Audit Trail / Manager*
-  (administrators are managers).
+  (administrators are managers). Viewers read the stored values of every
+  audited field, whatever the field-level groups of the original model, so
+  choose the audited fields accordingly.
+- Secrets (`password`, API keys, tokens, TOTP secrets) are never logged, even
+  with *All Fields*.
+- Fields inherited through `_inherits` (for instance the partner fields of a
+  user) are audited on the inheriting model as well.
+- A Python error inside the audit engine is logged and never blocks the
+  business operation; database errors propagate.
 
 ## Usage
 
@@ -54,10 +62,12 @@ python3 odoo-bin -d <db> --addons-path=addons,/path/to/odoo-apps \
   -i field_audit_trail --test-enable --test-tags /field_audit_trail --stop-after-init
 ```
 
-44 tests: field types, no-change detection, nested creations, copies, deletions,
-group filter, origins (including HTTP and JSON-RPC), constraints, retention
-cron, immutability, access rights, multi-company rules, view injection,
-server action binding lifecycle, translations.
+66 tests: field types, no-change detection, nested creations, copies, deletions,
+inherited and custom fields, secrets, translated fields, truncation limits,
+group filter, origins (web, JSON-RPC, XML-RPC, `/json/2` with an API key,
+imports, scheduled actions), constraints, retention cron, immutability, access
+rights, multi-company rules, view injection, server action binding lifecycle,
+engine failure isolation, query-count budgets, translations.
 
 ## License
 

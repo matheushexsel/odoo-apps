@@ -2,7 +2,7 @@ import threading
 from urllib.parse import urlparse
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, MissingError, UserError
 from odoo.http import request
 from odoo.tools import format_datetime
 
@@ -28,6 +28,7 @@ class FieldAuditLog(models.Model):
     res_name = fields.Char(string="Record")
     action = fields.Selection(ACTIONS, required=True, index=True)
     user_id = fields.Many2one("res.users", string="User", ondelete="set null", index=True)
+    user_name = fields.Char(string="User Name", help="Kept even if the user is deleted later.")
     date = fields.Datetime(required=True, index=True, default=fields.Datetime.now)
     origin = fields.Selection(ORIGINS, required=True, default="server")
     ip_address = fields.Char(string="IP Address")
@@ -52,7 +53,7 @@ class FieldAuditLog(models.Model):
                 # inside the history of one record the record name is noise:
                 # show when, who and what instead
                 when = format_datetime(self.env, log.date, dt_format="short") if log.date else ""
-                log.display_name = f"{when} - {log.user_id.name or ''} - {label}"
+                log.display_name = f"{when} - {log.user_name or log.user_id.name or ''} - {label}"
             else:
                 record = log.res_name or f"#{log.res_id}"
                 log.display_name = f"{log.model_description or log.model_name}: {record} ({label})"
@@ -114,9 +115,14 @@ class FieldAuditLog(models.Model):
         action["domain"] = [("model_name", "=", model_name), ("res_id", "in", res_ids)]
         action["context"] = {"search_default_group_by_log": 1, "fat_history": 1} if len(res_ids) == 1 else {"search_default_group_by_record": 1}
         if len(res_ids) == 1 and model_name in self.env:
-            record = self.env[model_name].browse(res_ids[0]).exists()
-            if record:
-                action["display_name"] = action["name"] = self.env._("History: %s", record.sudo().display_name)
+            try:
+                record = self.env[model_name].browse(res_ids[0])
+                record.check_access("read")
+                name = record.display_name if record.exists() else None
+            except (AccessError, MissingError):
+                name = None
+            if name:
+                action["display_name"] = action["name"] = self.env._("History: %s", name)
         return action
 
     def action_open_record(self):

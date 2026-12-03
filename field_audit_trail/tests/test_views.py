@@ -186,6 +186,34 @@ class TestOrigins(HttpCase):
         self.assertEqual(log.origin, "api")
         self.assertEqual(log.line_ids.new_value, "Web API")
 
+    def test_xmlrpc_origin(self):
+        import xmlrpc.client
+
+        admin = self.env.ref("base.user_admin")
+        body = xmlrpc.client.dumps((self.env.cr.dbname, admin.id, "admin", "res.partner", "write", [[self.partner.id], {"name": "XML-RPC"}]), "execute_kw")
+        response = self.url_open("/xmlrpc/2/object", data=body, headers={"Content-Type": "text/xml"})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(xmlrpc.client.loads(response.content)[0][0], True)
+        log = self._write_log()
+        self.assertEqual(log.origin, "api")
+        self.assertEqual(log.user_id, admin)
+        self.assertEqual(log.line_ids.new_value, "XML-RPC")
+
+    def test_json2_api_key_origin(self):
+        admin = self.env.ref("base.user_admin")
+        key = self.env["res.users.apikeys"].with_user(admin).sudo()._generate(None, "audit test", False)
+        response = self.url_open(
+            "/json/2/res.partner/write",
+            data=json.dumps({"ids": [self.partner.id], "vals": {"name": "JSON-2"}}),
+            headers={"Content-Type": "application/json", "Authorization": "Bearer " + key},
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        log = self._write_log()
+        self.assertEqual(log.origin, "api")
+        self.assertEqual(log.user_id, admin)
+        self.assertEqual(log.ip_address, "127.0.0.1")
+        self.assertEqual(log.line_ids.new_value, "JSON-2")
+
     def test_import_origin_through_http(self):
         self.authenticate("admin", "admin")
         payload = {

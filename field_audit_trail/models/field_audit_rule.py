@@ -3,7 +3,7 @@ from datetime import timedelta
 
 from odoo import SUPERUSER_ID, api, fields, models, tools
 from odoo.addons.base.models.ir_model import MODULE_UNINSTALL_FLAG
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 _logger = logging.getLogger(__name__)
 
@@ -54,6 +54,23 @@ TECHNICAL_FIELDS = frozenset(
 )
 TECHNICAL_PREFIXES = ("message_", "activity_", "my_activity_", "rating_")
 
+# Secrets: never stored in a log, whatever the rule says.
+SENSITIVE_FIELDS = frozenset(
+    {
+        "password",
+        "new_password",
+        "password_crypt",
+        "totp_secret",
+        "api_key",
+        "oauth_access_token",
+        "oauth_refresh_token",
+        "secret",
+        "token",
+        "signature_key",
+        "private_key",
+    }
+)
+
 
 class FieldAuditRule(models.Model):
     _name = "field.audit.rule"
@@ -82,7 +99,7 @@ class FieldAuditRule(models.Model):
         "rule_id",
         "field_id",
         string="Fields",
-        domain="[('model_id', '=', model_id), ('store', '=', True), ('ttype', '!=', 'one2many')]",
+        domain="[('model_id', '=', model_id), '|', ('store', '=', True), ('related', '!=', False), ('ttype', '!=', 'one2many')]",
     )
     log_create = fields.Boolean(string="Log Creations", default=True)
     log_write = fields.Boolean(string="Log Updates", default=True)
@@ -120,7 +137,7 @@ class FieldAuditRule(models.Model):
             if Model._transient or Model._abstract:
                 raise ValidationError(self.env._("Transient and abstract models cannot be audited (%s).", model_name))
 
-    @api.constrains("all_fields", "field_ids", "log_create", "log_write", "log_unlink")
+    @api.constrains("model_id", "all_fields", "field_ids", "log_create", "log_write", "log_unlink")
     def _check_fields(self):
         for rule in self:
             if not rule.all_fields and not rule.field_ids:
@@ -130,6 +147,9 @@ class FieldAuditRule(models.Model):
             wrong = rule.field_ids.filtered(lambda f, model=rule.model_id: f.model_id != model)
             if wrong:
                 raise ValidationError(self.env._("The fields %s do not belong to %s.", ", ".join(wrong.mapped("name")), rule.model_name))
+            secret = rule.field_ids.filtered(lambda f: f.name in SENSITIVE_FIELDS or f.ttype == "one2many")
+            if secret:
+                raise ValidationError(self.env._("The fields %s cannot be audited (secrets and one2many lists).", ", ".join(secret.mapped("name"))))
 
     @api.depends("model_name")
     def _compute_log_count(self):
@@ -159,6 +179,9 @@ class FieldAuditRule(models.Model):
             self._sync_history_action()
         self._fat_clear_cache()
         return result
+
+    def copy_data(self, default=None):
+        raise UserError(self.env._("An audit rule cannot be duplicated: there is one rule per model. Create a new rule instead."))
 
     def unlink(self):
         self.sudo().action_id.unlink()
@@ -232,12 +255,14 @@ class FieldAuditRule(models.Model):
     def _fat_tracked_field_names(self, model_name, all_fields, selected_names):
         Model = self.env[model_name]
         if not all_fields:
-            return frozenset(name for name in selected_names if name in Model._fields)
+            return frozenset(name for name in selected_names if name in Model._fields and name not in SENSITIVE_FIELDS)
         names = set()
         for name, field in Model._fields.items():
-            if not field.store or field.type == "one2many":
+            # stored fields plus the fields inherited through _inherits
+            # (e.g. the partner fields of a user), which are writable here
+            if not (field.store or field.inherited) or field.type == "one2many":
                 continue
-            if name in TECHNICAL_FIELDS or name.startswith(TECHNICAL_PREFIXES):
+            if name in TECHNICAL_FIELDS or name in SENSITIVE_FIELDS or name.startswith(TECHNICAL_PREFIXES):
                 continue
             names.add(name)
         return frozenset(names)

@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 16:13+0000\n"
-"PO-Revision-Date: 2026-12-03 16:14+0000\n"
+"POT-Creation-Date: 2026-12-03 19:45+0000\n"
+"PO-Revision-Date: 2026-12-03 19:45+0000\n"
 "Last-Translator: Matheus Hexsel\n"
 "Language-Team: \n"
 "Language: pt_BR\n"
@@ -50,6 +50,16 @@ msgstr "Ativo"
 #: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__all_fields
 msgid "All Fields"
 msgstr "Todos os campos"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_rule.py:0
+msgid ""
+"An audit rule cannot be duplicated: there is one rule per model. Create a "
+"new rule instead."
+msgstr ""
+"Uma regra de auditoria não pode ser duplicada: existe uma regra por modelo. "
+"Crie uma nova regra."
 
 #. module: field_audit_trail
 #: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
@@ -342,6 +352,11 @@ msgid "Imports"
 msgstr "Importações"
 
 #. module: field_audit_trail
+#: model:ir.model.fields,help:field_audit_trail.field_field_audit_log__user_name
+msgid "Kept even if the user is deleted later."
+msgstr "Mantido mesmo se o usuário for excluído depois."
+
+#. module: field_audit_trail
 #: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
 #: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
 msgid "Last 7 Days"
@@ -590,6 +605,12 @@ msgstr ""
 #. module: field_audit_trail
 #. odoo-python
 #: code:addons/field_audit_trail/models/field_audit_rule.py:0
+msgid "The fields %s cannot be audited (secrets and one2many lists)."
+msgstr "Os campos %s não podem ser auditados (segredos e listas one2many)."
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_rule.py:0
 msgid "The fields %s do not belong to %s."
 msgstr "Os campos %s não pertencem a %s."
 
@@ -643,6 +664,11 @@ msgstr "Atualizado"
 #: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
 msgid "User"
 msgstr "Usuário"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__user_name
+msgid "User Name"
+msgstr "Nome do usuário"
 
 #. module: field_audit_trail
 #: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
