@@ -16,7 +16,7 @@ from ..utils.destinations import get_destination
 
 _logger = logging.getLogger(__name__)
 
-BACKUP_NAME_RE = re.compile(r"^(?P<db>.+)_(?P<ts>\d{8}_\d{6})\.(?P<ext>zip|dump)(?P<enc>\.enc)?$")
+BACKUP_NAME_RE = re.compile(r"^(?P<db>.+)_(?P<ts>\d{8}_\d{6})(?:-(?P<seq>\d+))?\.(?P<ext>zip|dump)(?P<enc>\.enc)?$")
 
 
 def _interval_delta(interval_type, number):
@@ -178,20 +178,41 @@ class AutoBackupConfig(models.Model):
             ext += crypto.ENCRYPTED_SUFFIX
         return ext
 
-    def _build_filename(self, when=None):
+    def _build_filename(self, when=None, seq=0):
         self.ensure_one()
         when = when or fields.Datetime.now()
-        return f"{self.db_name}_{when.strftime('%Y%m%d_%H%M%S')}{self._backup_extension()}"
+        suffix = f"-{seq}" if seq else ""
+        return f"{self.db_name}_{when.strftime('%Y%m%d_%H%M%S')}{suffix}{self._backup_extension()}"
+
+    def _unique_filename(self, when=None):
+        """A file name no previous run of this configuration has used.
+
+        Two backups started within the same second (Backup Now clicked twice,
+        cron and manual run together) would otherwise overwrite each other.
+        """
+        self.ensure_one()
+        Log = self.env["auto.backup.log"].sudo()
+        seq = 0
+        while True:
+            name = self._build_filename(when, seq)
+            if not Log.search_count([("config_id", "=", self.id), ("name", "=", name)]):
+                return name
+            seq += 1
+
+    @staticmethod
+    def _backup_sort_key(name):
+        match = BACKUP_NAME_RE.match(name)
+        return (match.group("ts"), int(match.group("seq") or 0))
 
     def _own_backup_names(self, entries):
-        """Filter destination entries down to backups of this database."""
+        """Backups of this database found in the destination, newest first."""
         self.ensure_one()
         names = []
         for entry in entries:
             match = BACKUP_NAME_RE.match(entry["name"])
             if match and match.group("db") == self.db_name:
                 names.append(entry["name"])
-        return sorted(names, reverse=True)
+        return sorted(names, key=self._backup_sort_key, reverse=True)
 
     def _notification(self, title, message, sticky=False, warning=False):
         return {
@@ -251,7 +272,7 @@ class AutoBackupConfig(models.Model):
             }
         )
         start = time.monotonic()
-        filename = self._build_filename(log.date_start)
+        filename = self._unique_filename(log.date_start)
         tmp_dir = tempfile.mkdtemp(prefix="auto_backup_cloud_")
         try:
             raw_path = os.path.join(tmp_dir, "backup." + self.backup_format)

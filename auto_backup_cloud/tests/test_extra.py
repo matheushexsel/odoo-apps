@@ -109,11 +109,27 @@ class TestExtra(TransactionCase):
         config.write({"s3_prefix": "/a/b/"})
         self.assertEqual(destinations.S3Destination(config)._key("../y.zip"), "a/b/y.zip")
 
+    def test_same_second_backups_get_distinct_names(self):
+        config = self._config(folder="same_second")
+        when = fields.Datetime.from_string("2030-01-02 03:04:05")
+        with mock.patch.object(fields.Datetime, "now", return_value=when):
+            first = config._run_backup()
+            second = config._run_backup()
+            third = config._run_backup()
+        self.assertEqual(
+            [first.name, second.name, third.name],
+            [f"{config.db_name}_20300102_030405.zip", f"{config.db_name}_20300102_030405-1.zip", f"{config.db_name}_20300102_030405-2.zip"],
+        )
+        self.assertEqual(len(os.listdir(os.path.join(self.tmp, "same_second"))), 3)
+        names = config._own_backup_names(config._get_destination().list_files())
+        self.assertEqual(names, [third.name, second.name, first.name], "newest first, sequence number respected")
+
     def test_download_refused_after_rotation(self):
         config = self._config(folder="dl", keep_count=1)
         first = config._run_backup()
         second = config._run_backup()
         self.assertEqual((first.state, second.state), ("done", "done"))
+        self.assertNotEqual(first.name, second.name)
         self.assertFalse(first.available)
         self.assertTrue(second.available)
         with self.assertRaises(UserError):
