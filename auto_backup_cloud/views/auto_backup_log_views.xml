@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_auto_backup_log_list" model="ir.ui.view">
+        <field name="name">auto.backup.log.list</field>
+        <field name="model">auto.backup.log</field>
+        <field name="arch" type="xml">
+            <list string="Backup Logs" create="false" edit="false" import="false"
+                  decoration-danger="state == 'failed'" decoration-info="state == 'running'" decoration-muted="state == 'done' and not available">
+                <field name="date_start"/>
+                <field name="config_id"/>
+                <field name="name"/>
+                <field name="destination_type"/>
+                <field name="trigger"/>
+                <field name="size_human"/>
+                <field name="duration" string="Duration (s)"/>
+                <field name="encrypted" optional="hide"/>
+                <field name="available"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'" decoration-info="state == 'running'"/>
+                <button name="action_download" type="object" string="Download" icon="fa-download" class="btn-link" invisible="state != 'done' or not available"/>
+                <button name="action_restore" type="object" string="Restore" icon="fa-undo" class="btn-link" invisible="state != 'done' or not available"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_auto_backup_log_form" model="ir.ui.view">
+        <field name="name">auto.backup.log.form</field>
+        <field name="model">auto.backup.log</field>
+        <field name="arch" type="xml">
+            <form string="Backup Log" create="false" edit="false">
+                <header>
+                    <button name="action_download" type="object" string="Download" class="btn-primary" icon="fa-download" invisible="state != 'done' or not available"/>
+                    <button name="action_restore" type="object" string="Restore into a New Database" icon="fa-undo" invisible="state != 'done' or not available"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="(no file)"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="config_id"/>
+                            <field name="db_name"/>
+                            <field name="destination_type"/>
+                            <field name="trigger"/>
+                            <field name="available"/>
+                            <field name="encrypted"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="duration"/>
+                            <field name="size_human"/>
+                        </group>
+                    </group>
+                    <group string="Message">
+                        <field name="message" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_auto_backup_log_search" model="ir.ui.view">
+        <field name="name">auto.backup.log.search</field>
+        <field name="model">auto.backup.log</field>
+        <field name="arch" type="xml">
+            <search string="Backup Logs">
+                <field name="name"/>
+                <field name="config_id"/>
+                <filter name="done" string="Success" domain="[('state', '=', 'done')]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <filter name="available" string="Available" domain="[('available', '=', True)]"/>
+                <separator/>
+                <filter name="group_config" string="Configuration" context="{'group_by': 'config_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_auto_backup_log" model="ir.actions.act_window">
+        <field name="name">Backup Logs</field>
+        <field name="res_model">auto.backup.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No backup has run yet</p>
+            <p>Every scheduled or manual backup is recorded here with its size, duration and result.</p>
+        </field>
+    </record>
+</odoo>

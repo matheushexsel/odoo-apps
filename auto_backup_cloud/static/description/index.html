@@ -1,0 +1,94 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Auto Backup Cloud</h2>
+            <h3 class="oe_slogan">Scheduled Odoo backups to S3, SFTP or a local folder. Rotation, encryption, alerts and one-click restore.</h3>
+        </div>
+        <div class="oe_span12">
+            <img class="oe_picture oe_screenshot" src="banner.png" alt="Auto Backup Cloud"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">The problem</h2>
+            <p class="oe_mt32">
+                Odoo holds your invoices, contacts, stock and documents, yet a backup usually means a
+                shell script somebody wrote once, a cron entry nobody monitors, and a disk that silently
+                fills up. When the day comes, the last good backup is three weeks old and nobody knows
+                how to restore it.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">The solution</h2>
+        </div>
+        <div class="oe_span6">
+            <h3>Any destination</h3>
+            <p>Local folder, SFTP server (password or private key), Amazon S3 and every S3-compatible storage: MinIO, Backblaze B2, Wasabi, DigitalOcean Spaces, Cloudflare R2, Scaleway, Hetzner, ...</p>
+            <h3>Set and forget</h3>
+            <p>Run every N hours, days or weeks, at the time of day you choose. A <strong>Backup Now</strong> button is always one click away.</p>
+            <h3>Complete backups</h3>
+            <p>Zip format with SQL dump <em>and</em> filestore (attachments, documents), exactly what the Odoo database manager produces, or a raw pg_dump archive for DBAs.</p>
+        </div>
+        <div class="oe_span6">
+            <h3>Rotation and encryption</h3>
+            <p>Keep the last N backups per destination, older ones are removed. Optionally encrypt every file with AES-256 and a password only you know, before it leaves the server.</p>
+            <h3>Alerts and logs</h3>
+            <p>E-mail on failure (and on success if you want). Every run is logged with file name, size, duration and error message, with a <strong>Test Connection</strong> button for each destination.</p>
+            <h3>Restore in one click</h3>
+            <p>Download any backup from Odoo or restore it into a <em>new</em> database directly from the wizard, with an optional neutralized test copy. The live database is never touched.</p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Screenshots</h2>
+        </div>
+        <div class="oe_span6">
+            <img class="oe_picture oe_screenshot" src="screenshot_destination.png" alt="Destination configuration"/>
+            <p class="text-center">Destinations: local folder, SFTP or S3-compatible storage.</p>
+        </div>
+        <div class="oe_span6">
+            <img class="oe_picture oe_screenshot" src="screenshot_retention.png" alt="Retention and encryption"/>
+            <p class="text-center">Retention policy and AES-256 encryption.</p>
+        </div>
+        <div class="oe_span6">
+            <img class="oe_picture oe_screenshot" src="screenshot_logs.png" alt="Backup logs"/>
+            <p class="text-center">Every run logged, with Download and Restore at hand.</p>
+        </div>
+        <div class="oe_span6">
+            <img class="oe_picture oe_screenshot" src="screenshot_restore.png" alt="Restore wizard"/>
+            <p class="text-center">Restore any backup into a new database.</p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Setup in 2 minutes</h2>
+            <ol>
+                <li>Install the module. For S3 destinations install <code>boto3</code> on the server, for SFTP install <code>paramiko</code> (<code>pip install boto3 paramiko</code>). Local folders need nothing.</li>
+                <li>Go to <strong>Settings &rsaquo; Backups &rsaquo; Backup Configurations</strong> and create a configuration.</li>
+                <li>Pick the destination, click <strong>Test Connection</strong>.</li>
+                <li>Choose the schedule, how many backups to keep, encryption and alert e-mails. Save.</li>
+                <li>Click <strong>Backup Now</strong> once to see the first file arrive. The scheduler takes over from there.</li>
+            </ol>
+            <h3>Requirements</h3>
+            <p>
+                The <code>pg_dump</code> binary must be available to the Odoo server (it already is on standard
+                installs and on the official Docker image). Backups cover the database the module is installed in.
+                Not available on Odoo Online (SaaS), where the server is not accessible; works on Odoo.sh and on-premise.
+            </p>
+        </div>
+    </div>
+</section>

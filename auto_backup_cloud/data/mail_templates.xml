@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="mail_backup_result" name="Auto Backup Cloud: result e-mail">
+        <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+            <t t-if="log.state == 'done'">
+                <h2 style="color: #28a745;">Backup succeeded</h2>
+            </t>
+            <t t-else="">
+                <h2 style="color: #dc3545;">Backup FAILED</h2>
+            </t>
+            <table style="border-collapse: collapse;">
+                <tr><td style="padding: 4px 12px 4px 0; font-weight: bold;">Configuration</td><td t-out="config.name"/></tr>
+                <tr><td style="padding: 4px 12px 4px 0; font-weight: bold;">Database</td><td t-out="config.db_name"/></tr>
+                <tr><td style="padding: 4px 12px 4px 0; font-weight: bold;">Destination</td><td t-out="dict(config._fields['destination_type']._description_selection(config.env)).get(config.destination_type)"/></tr>
+                <tr><td style="padding: 4px 12px 4px 0; font-weight: bold;">File</td><td t-out="log.name"/></tr>
+                <tr t-if="log.state == 'done'"><td style="padding: 4px 12px 4px 0; font-weight: bold;">Size</td><td t-out="size"/></tr>
+                <tr><td style="padding: 4px 12px 4px 0; font-weight: bold;">Started</td><td t-out="log.date_start"/></tr>
+                <tr><td style="padding: 4px 12px 4px 0; font-weight: bold;">Duration</td><td><t t-out="'%.1f' % (log.duration or 0)"/> s</td></tr>
+            </table>
+            <p style="white-space: pre-wrap; margin-top: 16px;" t-out="log.message"/>
+            <p style="color: #888; font-size: 12px;">Sent by Auto Backup Cloud.</p>
+        </div>
+    </template>
+</odoo>

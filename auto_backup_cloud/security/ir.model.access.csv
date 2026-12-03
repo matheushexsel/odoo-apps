@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_auto_backup_config_system,auto.backup.config system,model_auto_backup_config,base.group_system,1,1,1,1
+access_auto_backup_log_system,auto.backup.log system,model_auto_backup_log,base.group_system,1,1,1,1
+access_auto_backup_restore_system,auto.backup.restore system,model_auto_backup_restore,base.group_system,1,1,1,1
