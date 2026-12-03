@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+*.log
+.idea/
+.vscode/
+.DS_Store
+dist/
+*.zip
+.odoo_data/
+filestore/
