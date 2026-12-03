@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_auto_backup_config_form" model="ir.ui.view">
+        <field name="name">auto.backup.config.form</field>
+        <field name="model">auto.backup.config</field>
+        <field name="arch" type="xml">
+            <form string="Backup Configuration">
+                <header>
+                    <button name="action_backup_now" type="object" string="Backup Now" class="btn-primary" icon="fa-cloud-upload"
+                            confirm="Run a full backup of the database now? Depending on its size this can take a few minutes."/>
+                    <button name="action_test_connection" type="object" string="Test Connection" icon="fa-plug"/>
+                    <button name="action_open_restore_wizard" type="object" string="Restore a Backup" icon="fa-undo"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="log_count" widget="statinfo" string="Runs"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Nightly backup to S3"/></h1>
+                    </div>
+                    <group>
+                        <group string="What">
+                            <field name="db_name"/>
+                            <field name="backup_format" widget="radio"/>
+                            <field name="include_filestore" invisible="backup_format != 'zip'"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Status">
+                            <field name="last_run"/>
+                            <field name="last_state" widget="badge" decoration-success="last_state == 'done'" decoration-danger="last_state == 'failed'"/>
+                            <field name="next_run"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Schedule" name="schedule">
+                            <group>
+                                <group>
+                                    <label for="interval_number"/>
+                                    <div class="o_row">
+                                        <field name="interval_number"/>
+                                        <field name="interval_type"/>
+                                    </div>
+                                    <field name="sequence" groups="base.group_no_one"/>
+                                </group>
+                                <group>
+                                    <p class="text-muted" colspan="2">
+                                        The scheduler checks every hour for due backups. Set <b>Next Run</b> to the
+                                        time of day you want backups to happen (e.g. 02:00) and they will repeat at
+                                        that time every interval.
+                                    </p>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Destination" name="destination">
+                            <group>
+                                <field name="destination_type" widget="radio"/>
+                            </group>
+                            <group invisible="destination_type != 'local'" string="Local Folder">
+                                <field name="local_path" placeholder="/var/backups/odoo" required="destination_type == 'local'"/>
+                            </group>
+                            <group invisible="destination_type != 'sftp'" string="SFTP Server">
+                                <group>
+                                    <field name="sftp_host" required="destination_type == 'sftp'"/>
+                                    <field name="sftp_port"/>
+                                    <field name="sftp_user" required="destination_type == 'sftp'"/>
+                                    <field name="sftp_password" password="True"/>
+                                    <field name="sftp_path"/>
+                                </group>
+                                <group>
+                                    <field name="sftp_private_key" placeholder="-----BEGIN OPENSSH PRIVATE KEY-----" nolabel="1" colspan="2"/>
+                                </group>
+                            </group>
+                            <group invisible="destination_type != 's3'" string="Amazon S3 / S3-compatible">
+                                <group>
+                                    <field name="s3_bucket" required="destination_type == 's3'"/>
+                                    <field name="s3_prefix"/>
+                                    <field name="s3_region"/>
+                                    <field name="s3_endpoint_url" placeholder="Leave empty for Amazon S3"/>
+                                </group>
+                                <group>
+                                    <field name="s3_access_key"/>
+                                    <field name="s3_secret_key" password="True"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Retention &amp; Encryption" name="retention">
+                            <group>
+                                <group string="Retention">
+                                    <field name="keep_count"/>
+                                </group>
+                                <group string="Encryption">
+                                    <field name="encrypt"/>
+                                    <field name="encryption_password" password="True" invisible="not encrypt" required="encrypt"/>
+                                    <p class="text-muted" colspan="2" invisible="not encrypt">
+                                        Backups are encrypted with AES-256 before leaving the server. Store this
+                                        password somewhere safe: without it the backups cannot be restored.
+                                    </p>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notifications" name="notifications">
+                            <group>
+                                <group>
+                                    <field name="notify_on_failure"/>
+                                    <field name="notify_on_success"/>
+                                </group>
+                                <group>
+                                    <field name="notify_emails" placeholder="admin@example.com, ops@example.com"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Internal notes about this backup plan..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_auto_backup_config_list" model="ir.ui.view">
+        <field name="name">auto.backup.config.list</field>
+        <field name="model">auto.backup.config</field>
+        <field name="arch" type="xml">
+            <list string="Backup Configurations" decoration-danger="last_state == 'failed'" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="destination_type"/>
+                <field name="backup_format"/>
+                <field name="interval_number" string="Every"/>
+                <field name="interval_type"/>
+                <field name="keep_count" optional="show"/>
+                <field name="encrypt" optional="show"/>
+                <field name="last_run"/>
+                <field name="last_state" widget="badge" decoration-success="last_state == 'done'" decoration-danger="last_state == 'failed'"/>
+                <field name="next_run"/>
+                <field name="active" column_invisible="1"/>
+                <button name="action_backup_now" type="object" string="Backup Now" icon="fa-cloud-upload" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_auto_backup_config_search" model="ir.ui.view">
+        <field name="name">auto.backup.config.search</field>
+        <field name="model">auto.backup.config</field>
+        <field name="arch" type="xml">
+            <search string="Backup Configurations">
+                <field name="name"/>
+                <field name="destination_type"/>
+                <filter name="failed" string="Last Run Failed" domain="[('last_state', '=', 'failed')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_auto_backup_config" model="ir.actions.act_window">
+        <field name="name">Backup Configurations</field>
+        <field name="res_model">auto.backup.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first backup plan</p>
+            <p>Pick a destination (local folder, SFTP or S3), a schedule and how many backups to keep. Odoo takes care of the rest.</p>
+        </field>
+    </record>
+</odoo>

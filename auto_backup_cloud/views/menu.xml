@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_auto_backup_root" name="Backups" parent="base.menu_administration" sequence="60" groups="base.group_system"/>
+    <menuitem id="menu_auto_backup_config" name="Backup Configurations" parent="menu_auto_backup_root" action="action_auto_backup_config" sequence="10"/>
+    <menuitem id="menu_auto_backup_log" name="Backup Logs" parent="menu_auto_backup_root" action="action_auto_backup_log" sequence="20"/>
+    <menuitem id="menu_auto_backup_restore" name="Restore a Backup" parent="menu_auto_backup_root" action="action_auto_backup_restore" sequence="30"/>
+</odoo>

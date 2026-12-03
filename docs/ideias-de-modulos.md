@@ -20,7 +20,7 @@ Pontuação: Esforço (1 fácil a 5 difícil), Concorrência (1 pouca a 5 muita)
 | # | Módulo | Esforço | Conc. | Pot. | USD |
 |---|--------|---------|-------|------|-----|
 | 1 | **Access Control Pro**: ocultar/travar campos, botões, menus, ações (export, duplicar, arquivar) por grupo, sem código | 3 | 4 | 5 | 129 |
-| 2 | **Auto Backup Cloud**: S3, Google Drive, Dropbox, SFTP; rotação, teste de conexão, restauração guiada | 3 | 4 | 4 | 99 |
+| 2 | **Auto Backup Cloud** (feito): pasta local, SFTP, S3 e compatíveis (MinIO, B2, R2, Wasabi); rotação, criptografia AES-256, alerta por e-mail, teste de conexão, download e restauração em novo banco. Google Drive e Dropbox ficam para uma versão futura (exigem OAuth) | 3 | 4 | 4 | 69 |
 | 3 | **Login Audit & Sessions**: IP, dispositivo, falhas, limite de sessões, logout remoto, alerta de IP novo | 2 | 3 | 4 | 69 |
 | 4 | **Field Audit Trail**: quem mudou o quê, valor antigo/novo, em qualquer modelo, com busca e export | 2 | 3 | 4 | 79 |
 | 5 | **Scheduled Reports**: qualquer PDF ou export de lista por e-mail em cron, com filtro salvo | 2 | 3 | 4 | 69 |

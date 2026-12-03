@@ -29,6 +29,7 @@ odoo-apps/
 | Módulo | Versão | Status | Preço (USD) |
 |--------|--------|--------|-------------|
 | [`access_control_pro`](access_control_pro/) | 19.0 | pronto para publicar | 49.90 |
+| [`auto_backup_cloud`](auto_backup_cloud/) | 19.0 | pronto para publicar | 69.00 |
 
 ## Documentos
 
