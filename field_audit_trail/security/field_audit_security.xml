@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_field_audit" model="ir.module.category">
+        <field name="name">Audit Trail</field>
+        <field name="description">Who may read audit logs and who may configure the audit rules.</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="privilege_field_audit" model="res.groups.privilege">
+        <field name="name">Audit Trail</field>
+        <field name="category_id" ref="module_category_field_audit"/>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="group_audit_viewer" model="res.groups">
+        <field name="name">Viewer</field>
+        <field name="privilege_id" ref="privilege_field_audit"/>
+        <field name="sequence">10</field>
+        <field name="comment">Can read audit logs and the history of audited records.</field>
+    </record>
+
+    <record id="group_audit_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="privilege_field_audit"/>
+        <field name="sequence">20</field>
+        <field name="implied_ids" eval="[(4, ref('group_audit_viewer'))]"/>
+        <field name="comment">Can configure audit rules and purge audit logs.</field>
+    </record>
+
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_audit_manager'))]"/>
+    </record>
+
+    <record id="rule_field_audit_log_company" model="ir.rule">
+        <field name="name">Audit Log: multi-company</field>
+        <field name="model_id" ref="model_field_audit_log"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_field_audit_log_line_company" model="ir.rule">
+        <field name="name">Audit Change: multi-company</field>
+        <field name="model_id" ref="model_field_audit_log_line"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

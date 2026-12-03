@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_field_audit_rule_viewer,field.audit.rule viewer,model_field_audit_rule,group_audit_viewer,1,0,0,0
+access_field_audit_rule_manager,field.audit.rule manager,model_field_audit_rule,group_audit_manager,1,1,1,1
+access_field_audit_log_viewer,field.audit.log viewer,model_field_audit_log,group_audit_viewer,1,0,0,0
+access_field_audit_log_manager,field.audit.log manager,model_field_audit_log,group_audit_manager,1,0,0,1
+access_field_audit_log_line_viewer,field.audit.log.line viewer,model_field_audit_log_line,group_audit_viewer,1,0,0,0
+access_field_audit_log_line_manager,field.audit.log.line manager,model_field_audit_log_line,group_audit_manager,1,0,0,1
