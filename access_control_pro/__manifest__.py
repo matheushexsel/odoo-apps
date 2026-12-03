@@ -19,7 +19,7 @@ No Studio, no XML, no code. Works on Odoo Community and Enterprise.
     "website": "https://github.com/matheushexsel/odoomodules",
     "support": "support@example.com",
     "license": "OPL-1",
-    "price": 129.0,
+    "price": 49.90,
     "currency": "USD",
     "depends": ["base", "web"],
     "data": [

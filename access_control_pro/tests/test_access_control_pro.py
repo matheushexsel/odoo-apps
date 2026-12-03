@@ -284,3 +284,30 @@ class TestAccessControlPro(TransactionCase):
         root = self._arch(other)
         self.assertNotEqual(root.get("create"), "0")
         self.assertEqual(self._arch(self.user).get("create"), "0")
+
+    def test_groupby_children_belong_to_comodel(self):
+        users_model = self.env["ir.model"]._get("res.users")
+        self.env["access.control.rule"].create({
+            "name": "Users groupby",
+            "model_id": users_model.id,
+            "group_ids": [(6, 0, [self.group_user.id])],
+            "button_line_ids": [(0, 0, {"name": "toggle_active", "hide": True})],
+        })
+        self.rule.write({"button_line_ids": [(0, 0, {"name": "action_archive", "hide": True})]})
+        # the arch is processed directly: Odoo 19 cannot serve a runtime list
+        # view with <groupby> through get_view (it recurses in its own
+        # postprocessing), but the same structure ships in standard views
+        root = etree.fromstring("""<list>
+            <header><button name="action_archive" type="object" string="A"/></header>
+            <field name="name"/>
+            <groupby name="user_id">
+                <button name="toggle_active" type="object" string="U"/>
+                <button name="action_archive" type="object" string="P"/>
+            </groupby>
+        </list>""")
+        self.assertTrue(self.env["res.partner"].with_user(self.user)._acp_apply_to_arch(root))
+        # partner rule applies to the partner header button
+        self.assertEqual(root.xpath("//header/button[@name='action_archive']")[0].get("invisible"), "True")
+        # inside <groupby>, buttons belong to res.users: only the users rule applies
+        self.assertEqual(root.xpath("//groupby/button[@name='toggle_active']")[0].get("invisible"), "True")
+        self.assertIsNone(root.xpath("//groupby/button[@name='action_archive']")[0].get("invisible"))

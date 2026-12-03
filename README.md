@@ -28,7 +28,7 @@ odoomodules/
 
 | Módulo | Versão | Status | Preço (USD) |
 |--------|--------|--------|-------------|
-| [`access_control_pro`](access_control_pro/) | 19.0 | pronto para publicar | 129 |
+| [`access_control_pro`](access_control_pro/) | 19.0 | pronto para publicar | 49.90 |
 
 ## Documentos
 

@@ -86,6 +86,12 @@ class Base(models.AbstractModel):
                         else:
                             stack.append((sub, model_name, root_tag))
                     continue
+                if tag == "groupby" and child.get("name"):
+                    # <groupby> children (buttons, fields) belong to the comodel
+                    field = self.env[model_name]._fields.get(child.get("name")) if model_name in self.env else None
+                    comodel = field.comodel_name if field and field.relational else model_name
+                    stack.append((child, comodel, root_tag))
+                    continue
                 if ui:
                     if tag == "button" and child.get("name") in ui["buttons"]:
                         child.set("invisible", "True")
