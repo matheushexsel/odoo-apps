@@ -1,65 +1,78 @@
-# Ideias de módulos para a Odoo App Store
+# Ideias de módulos para a Odoo App Store (foco global)
 
-Critérios de seleção (todos os itens abaixo cumprem):
+Critérios de seleção (todos os itens cumprem):
 
-- **100% construível sozinho**: Python + XML + um pouco de JS/OWL. Sem API paga de terceiros, sem app mobile, sem infraestrutura obrigatória.
+- **Uso global**: nada específico de país, moeda ou legislação. Interface em inglês, traduções depois.
+- **Pagamento único** na loja, sem servidor de licença, sem assinatura escondida.
+- **100% construível sozinho**: Python + XML + OWL/JS. Sem app mobile nativo, sem API paga obrigatória (quando usa API, o cliente informa a própria chave).
 - **Testável localmente** com o `docker-compose.yml` deste repo.
-- **Dor clara** que aparece em fóruns, reviews de módulos concorrentes e em implantações reais.
-- **Community e Enterprise**: a maioria dos compradores da loja usa Community, que não tem vários recursos do Enterprise. Isso é a maior fonte de oportunidade.
 
-Pontuação: Esforço (1 fácil a 5 difícil), Concorrência na loja (1 pouca a 5 muita), Potencial de venda (1 a 5).
+## Onde está o dinheiro na loja
 
-## Tier 1: começar por aqui
+1. **Recursos que só existem no Enterprise.** A maioria dos compradores roda Community e paga para fechar lacunas: Helpdesk, Approvals, Documents, Sign, Barcode, Gantt, Studio e, desde o 19, os recursos de IA. Fonte: comparativos [Cybrosys Odoo 20](https://www.cybrosys.com/blog/odoo-20-community-vs-enterprise-features-by-department) e [VentorTech](https://ventor.tech/odoo/odoo-17-community-vs-enterprise/).
+2. **Utilitários de TI e segurança** (backup, auditoria, controle de acesso). Compram em qualquer país, decisão rápida, pouca customização.
+3. **IA com chave própria.** "Kami AI Agent Pro" aparece entre os mais baixados pagos da loja ([filtro Paid](https://apps.odoo.com/apps?price=Paid)). Demanda nova e ainda pouco saturada.
 
-| # | Módulo | Esforço | Concorrência | Potencial | Preço sugerido (USD) |
-|---|--------|---------|--------------|-----------|----------------------|
-| 1 | **PIX no Odoo** (QR Code BR Code em faturas, orçamentos e POS) | 2 | 2 | 5 (BR) | 79 |
-| 2 | **Backup automático para nuvem** (S3, Google Drive, Dropbox, SFTP) | 3 | 4 | 4 | 99 |
-| 3 | **Controle de acesso avançado** (ocultar campos, botões e menus por grupo, sem código) | 3 | 4 | 5 | 129 |
-| 4 | **Auditoria de login e sessões** (IP, dispositivo, tentativas falhas, forçar logout, limite de sessões) | 2 | 3 | 4 | 69 |
-| 5 | **Relatórios agendados por e-mail** (qualquer relatório PDF/XLSX, para qualquer contato, em cron) | 2 | 3 | 4 | 69 |
+Pontuação: Esforço (1 fácil a 5 difícil), Concorrência (1 pouca a 5 muita), Potencial (1 a 5).
 
-### 1. PIX no Odoo
-Gera o payload EMV (BR Code) estático com chave PIX da empresa, valor e identificador da fatura, renderiza QR Code no PDF da fatura, no portal do cliente e na tela do POS. Opcional: "PIX copia e cola" no e-mail de cobrança. Não depende de banco nem de API: o padrão BR Code é público. Conciliação manual com botão "marcar como pago". Mercado brasileiro inteiro de Odoo Community carece disso. Expansões pagas depois: integração com API de bancos para PIX dinâmico.
+## Tier 1: utilitários globais de venda rápida
 
-### 2. Backup automático para nuvem
-Cron que roda `pg_dump` + filestore, compacta, envia para o destino configurado, mantém N cópias, notifica por e-mail em falha. Há concorrentes, mas a maioria é feia, sem rotação e sem teste de conexão. Diferencial: interface limpa, botão "testar conexão", restauração guiada, log de execuções.
+| # | Módulo | Esforço | Conc. | Pot. | USD |
+|---|--------|---------|-------|------|-----|
+| 1 | **Access Control Pro**: ocultar/travar campos, botões, menus, ações (export, duplicar, arquivar) por grupo, sem código | 3 | 4 | 5 | 129 |
+| 2 | **Auto Backup Cloud**: S3, Google Drive, Dropbox, SFTP; rotação, teste de conexão, restauração guiada | 3 | 4 | 4 | 99 |
+| 3 | **Login Audit & Sessions**: IP, dispositivo, falhas, limite de sessões, logout remoto, alerta de IP novo | 2 | 3 | 4 | 69 |
+| 4 | **Field Audit Trail**: quem mudou o quê, valor antigo/novo, em qualquer modelo, com busca e export | 2 | 3 | 4 | 79 |
+| 5 | **Scheduled Reports**: qualquer PDF ou export de lista por e-mail em cron, com filtro salvo | 2 | 3 | 4 | 69 |
+| 6 | **Security Pack**: política de senha, OTP por e-mail, whitelist de IP, expiração de sessão por inatividade | 2 | 3 | 3 | 59 |
 
-### 3. Controle de acesso avançado
-Tela de configuração onde o admin escolhe modelo + grupo e marca: campos somente leitura/invisíveis, botões ocultos, menus ocultos, filtros de domínio por registro, bloquear export/arquivar/duplicar/criar. Odoo nativo exige código ou Studio (Enterprise). Um dos nichos mais vendidos da loja, mas os concorrentes têm UX ruim e quebram entre versões. Diferencial: funcionar bem com OWL do 17+ e ter testes.
+### Por que estes primeiro
+Decisão de compra é do admin de TI, sem depender de processo da empresa. Esforço baixo a médio, dá para publicar um por semana após o primeiro. Juntos formam um **"Admin Toolkit"** vendável como bundle.
 
-### 4. Auditoria de login e sessões
-Registra todo login (sucesso/falha) com IP, user-agent, geolocalização offline por faixa de IP opcional. Painel por usuário, limite de sessões simultâneas, encerrar sessão remotamente, alerta de login de IP novo. Exigência comum de auditoria e LGPD.
+## Tier 2: lacunas do Enterprise (ticket maior)
 
-### 5. Relatórios agendados
-Wizard: escolher relatório (qrweb ou export de lista), filtro salvo, formato, destinatários, periodicidade. Dispara por cron e anexa no e-mail. Odoo Enterprise tem "Spreadsheet" mas não isso; Community não tem nada.
+| # | Módulo | Esforço | Conc. | Pot. | USD |
+|---|--------|---------|-------|------|-----|
+| 7 | **AI Assistant (BYO key)**: resumo de chatter, rascunho de resposta, descrição de produto, classificação de lead, tradução. Compatível com Anthropic e OpenAI, cliente usa a própria chave | 3 | 2 | 5 | 149 |
+| 8 | **Helpdesk Community**: tickets por e-mail/portal/site, SLA, estágios, equipes, avaliação do cliente | 4 | 4 | 5 | 149 |
+| 9 | **Approvals Community**: tipos de aprovação configuráveis, multinível por faixa de valor, aplica a compras, vendas, despesas e modelos custom | 3 | 3 | 4 | 99 |
+| 10 | **Portal & Delivery Signature**: assinatura em canvas no portal (orçamento, fatura) e na entrega, salva no PDF | 2 | 3 | 4 | 69 |
+| 11 | **Documents Lite (DMS)**: pastas, tags, versões, vínculo a qualquer registro, pré-visualização, compartilhamento por link | 4 | 3 | 4 | 129 |
+| 12 | **Import/Export Pro**: XLSX com mapeamento salvo, pré-visualização de erros, atualização por chave externa, export agendado | 3 | 3 | 4 | 99 |
 
-## Tier 2: segunda leva (expande a vitrine)
+## Tier 3: alto valor, esforço alto (depois de ter caixa e reviews)
 
-| # | Módulo | Esforço | Concorrência | Potencial | Preço (USD) |
-|---|--------|---------|--------------|-----------|-------------|
-| 6 | **Validação CPF/CNPJ + busca de CEP e CNPJ** (ViaCEP e BrasilAPI, gratuitas) | 1 | 2 | 4 (BR) | 39 |
-| 7 | **LGPD toolkit** (consentimento, exportar/anonimizar dados do contato, registro de solicitações) | 3 | 2 | 4 (BR) | 99 |
-| 8 | **Aprovações multinível em compras e vendas** (faixas de valor, aprovadores por departamento, trilha) | 3 | 3 | 4 | 99 |
-| 9 | **WhatsApp click-to-chat** (botão em contatos, vendas, faturas, portal; templates de mensagem com variáveis) | 1 | 4 | 3 | 39 |
-| 10 | **Imagens de produto no PDF** de orçamento, pedido, fatura e entrega | 1 | 4 | 3 | 29 |
-| 11 | **Designer de etiquetas** (ZPL/PDF, campos arrastáveis, código de barras, impressão em lote) | 4 | 3 | 4 | 149 |
-| 12 | **Assinatura digital no portal e na entrega** (canvas, salva imagem no documento, Community) | 2 | 3 | 4 | 69 |
-| 13 | **Bloqueio de edição de registros confirmados** (regras por modelo e estado, exceções por grupo) | 2 | 2 | 3 | 49 |
-| 14 | **Dashboard de KPIs configurável** sem código (cards, gráficos, filtros) | 5 | 5 | 4 | 149 |
+| # | Módulo | Esforço | Conc. | Pot. | USD |
+|---|--------|---------|-------|------|-----|
+| 13 | **Gantt View Community**: view Gantt OWL para Projeto, Manufatura e qualquer modelo com datas | 5 | 3 | 5 | 149 |
+| 14 | **Barcode Community**: recepção, entrega, inventário e transferência por leitor de código de barras no navegador | 4 | 4 | 5 | 129 |
+| 15 | **Dynamic Dashboards**: cards, gráficos, filtros e metas sem código | 5 | 5 | 4 | 149 |
+| 16 | **Label Designer**: etiquetas ZPL/PDF com campos arrastáveis, código de barras, impressão em lote | 4 | 3 | 4 | 149 |
+| 17 | **Shipping Connectors** (DHL, UPS, FedEx): cotação e etiqueta. APIs gratuitas, mas exige conta sandbox e dá muito suporte | 4 | 4 | 4 | 199 |
 
-## Tier 3: ideias guardadas (maior esforço ou mercado incerto)
+## Pequenos (vitrine e cross-sell, 1 a 3 dias cada)
 
-- Importador universal CSV/XLSX com mapeamento salvo e pré-visualização de erros.
-- Gestão de contratos recorrentes para Community (o Enterprise tem Subscriptions).
-- Integração com Mercado Livre (grande no BR, mas API extensa, 2+ meses).
-- Portal de fornecedores (cotação e resposta de RFQ pelo portal).
-- Impressão direta via PrintNode ou IPP sem diálogo do navegador.
+| Módulo | USD |
+|--------|-----|
+| Product Images in PDF (orçamento, pedido, fatura, entrega) | 29 |
+| Record Lock (bloquear edição de registros confirmados, exceções por grupo) | 49 |
+| Mass Edit & Mass Delete com confirmação e log | 39 |
+| Chatter Attachments Preview/Download all | 29 |
+| Custom Sequences (numeração por empresa, diário, ano) | 39 |
+| List View Sticky Header + Column Totals | 29 |
 
-## Por que começar pelo Tier 1
+## Nicho regional (guardado para depois)
 
-1. **PIX** é o mais defensável: nicho brasileiro, pouca concorrência boa, esforço baixo, e abre porta para serviços.
-2. **Backup**, **Acesso** e **Auditoria** são categorias com demanda comprovada e global (vendem em dólar para o mundo).
-3. **Relatórios agendados** é barato de fazer e complementa os outros (cross-sell).
+Mantidos como ideia, fora do foco atual:
+- PIX QR Code (BR), validação CPF/CNPJ e CEP (BR), LGPD toolkit (BR).
 
-Cinco módulos publicados em 3 versões (17, 18, 19) resultam em 15 listagens. Essa é a base para a "recorrência por versão" descrita em `monetizacao.md`.
+## Ordem recomendada
+
+1. Access Control Pro (maior potencial, prova o processo da loja).
+2. Auto Backup Cloud.
+3. Login Audit & Sessions + Field Audit Trail (compartilham código).
+4. Scheduled Reports + Security Pack.
+5. AI Assistant (demanda em alta, pouca concorrência boa).
+6. Approvals, Signature, Helpdesk.
+
+Seis módulos de Tier 1 em 3 versões (17, 18, 19) são 18 listagens em cerca de 3 meses. Depois disso, cada módulo Tier 2 adiciona ticket médio maior.

@@ -1,34 +1,38 @@
 # Roadmap
 
-Ordem pensada para gerar receita o mais cedo possível e aprender o processo da loja com um módulo simples antes dos maiores.
+Ordem pensada para gerar receita cedo, com módulos de uso global e pagamento único.
 
 ## Fase 0: fundação (1 semana)
 - [x] Repositório e ambiente Docker (Odoo 19 + Postgres)
 - [ ] Conta de vendedor na Odoo App Store (apps.odoo.com, "Become a vendor")
-- [ ] Script de scaffold de módulo e script de build do zip de publicação
+- [x] Script de scaffold de módulo e script de build do zip
 - [ ] Modelo de página de app (descrição em inglês, screenshots, ícone)
 
-## Fase 1: primeiro módulo publicado (2 a 3 semanas)
-- [ ] `br_pix_qrcode`: PIX em faturas, orçamentos e POS
-- [ ] Testes automatizados (payload BR Code validado contra o padrão)
-- [ ] Publicar em 19.0, depois backport 18.0 e 17.0
-
-## Fase 2: utilitários globais (6 a 8 semanas)
-- [ ] `auto_backup_cloud`
+## Fase 1: Admin Toolkit (6 a 8 semanas)
 - [ ] `access_control_pro`
+- [ ] `auto_backup_cloud`
 - [ ] `login_audit_sessions`
-- [ ] `scheduled_reports_mail`
+- [ ] `field_audit_trail`
+- [ ] `scheduled_reports`
+- [ ] `security_pack`
+- [ ] Publicar cada um em 19.0, depois backport 18.0 e 17.0
 
-## Fase 3: segunda leva brasileira (4 semanas)
-- [ ] `br_partner_validation` (CPF/CNPJ/CEP)
-- [ ] `lgpd_toolkit`
-- [ ] `whatsapp_click_to_chat`
+## Fase 2: lacunas do Enterprise (8 a 10 semanas)
+- [ ] `ai_assistant` (chave própria do cliente)
+- [ ] `approvals_community`
+- [ ] `portal_signature`
+- [ ] `helpdesk_community`
 
-## Fase 4: manutenção e recorrência
+## Fase 3: alto valor
+- [ ] `gantt_view_community`
+- [ ] `barcode_community`
+- [ ] `documents_lite`
+
+## Fase 4: manutenção
 - [ ] Portar todos para a próxima versão do Odoo em até 60 dias do lançamento
-- [ ] Avaliar servidor de licenças para renovação anual (ver `monetizacao.md`)
+- [ ] Bundle "Admin Toolkit" com desconto na página de cada módulo
 
 ## Convenções de nome
-- Prefixo `br_` para módulos específicos do Brasil.
 - Nomes técnicos em inglês, snake_case, no máximo 3 palavras.
+- Sufixo `_community` quando o módulo substitui um app Enterprise.
 - Um módulo = uma pasta na raiz = um zip na loja.
