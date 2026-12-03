@@ -19,15 +19,11 @@ Na prática funciona como uma licença anual para quem acompanha as versões.
 
 Esforço: portar o módulo a cada versão (normalmente 1 a 3 dias por módulo pequeno).
 
-### 2. Módulo + chave de licença validada no seu servidor (recorrência real)
-O módulo da loja é a "porta de entrada" e inclui um ano de uso. Um pequeno
-serviço seu (FastAPI + Postgres, custa centavos) valida uma chave e a data de
-expiração. Após 12 meses o módulo avisa e pede renovação direto com você.
-
-- Permitido pela licença OPL-1, desde que descrito claramente na página do app.
-- Risco: reviews negativas se o bloqueio for agressivo. Preferir "degradar"
-  (desligar recursos premium) em vez de quebrar o sistema.
-- Primeiros módulos: **não fazer isso**. Só vale quando houver base de clientes.
+### 2. Chave de licença: PROIBIDO
+As Vendor Guidelines da Odoo vetam explicitamente: "your app cannot require an
+activation key to be executed". Nenhum módulo deste repositório pode validar
+chave, chamar servidor de licença ou degradar funções após um prazo. A
+recorrência vem só das versões (item 1) e dos serviços (item 3).
 
 ### 3. Serviços em volta do módulo
 Instalação, customização e suporte prioritário vendidos à parte. Converte bem
@@ -44,6 +40,24 @@ em módulos de integração (backup em nuvem, PIX, WhatsApp).
 Referência: Shopify Connector (Emipro) ~USD 615, Mobile App Builder (Webkul)
 USD 399, maioria dos utilitários entre USD 30 e 200
 ([loja, filtro Paid](https://apps.odoo.com/apps/modules/browse?price=Paid)).
+
+## Comissão e recebimento (Vendor Guidelines, dez/2026)
+
+- A Odoo retém **30%** de cada venda. Em 49,90 USD, ficam cerca de 34,93 USD.
+- As vendas acumulam numa ordem de compra no painel. A Odoo fecha e paga quando
+  o acumulado passa de **400 EUR**.
+- Duas formas de receber: enviar fatura manual todo mês com a referência gerada
+  pelo botão "Redeem", ou habilitar fatura automática nas preferências do painel.
+  Confirmar com o contador se receber sem emitir nota é permitido no Brasil.
+- Pagamento por transferência SWIFT internacional, que pode levar semanas fora da
+  Europa. Ter conta que receba USD/EUR.
+- A loja vende na moeda do cliente, então o valor recebido varia com o câmbio.
+
+## Preço
+
+- Se o módulo for vendido fora da loja (site próprio), o preço na loja deve ser
+  igual ou menor. Promoções fora da loja obrigam o mesmo desconto na loja.
+- Preço mínimo: 9 EUR.
 
 ## Regras práticas da loja que afetam receita
 
