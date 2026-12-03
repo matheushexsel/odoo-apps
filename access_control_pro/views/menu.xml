@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_access_control_pro"
+              name="Access Control Pro"
+              parent="base.menu_users"
+              action="action_access_control_rule"
+              sequence="50"
+              groups="base.group_system"/>
+</odoo>

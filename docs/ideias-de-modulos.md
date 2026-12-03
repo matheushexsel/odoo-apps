@@ -29,23 +29,39 @@ Pontuação: Esforço (1 fácil a 5 difícil), Concorrência (1 pouca a 5 muita)
 ### Por que estes primeiro
 Decisão de compra é do admin de TI, sem depender de processo da empresa. Esforço baixo a médio, dá para publicar um por semana após o primeiro. Juntos formam um **"Admin Toolkit"** vendável como bundle.
 
+## Aviso das Vendor Guidelines sobre "lacunas do Enterprise"
+
+A Odoo escreve: "The module cannot be a clone of our Enterprise modules - i.e.
+built with the clear intention to duplicate the functionalities of an Enterprise
+module. We reserve the right to unpublish such module at any moment."
+
+Isso coloca em risco os itens que replicam um app Enterprise inteiro: Helpdesk,
+Approvals, Documents, Gantt, Barcode. Eles continuam listados porque existem na
+loja e vendem, mas a Odoo pode despublicar a qualquer momento. Estratégia:
+
+- Priorizar módulos que **complementam** o Odoo em vez de clonar um app
+  (controle de acesso, backup, auditoria, relatórios agendados, IA com chave
+  própria, assinatura no portal, import/export).
+- Se fizer um "clone", posicionar com escopo e nome próprios, sem citar o app
+  Enterprise na descrição, e aceitar o risco.
+
 ## Tier 2: lacunas do Enterprise (ticket maior)
 
 | # | Módulo | Esforço | Conc. | Pot. | USD |
 |---|--------|---------|-------|------|-----|
 | 7 | **AI Assistant (BYO key)**: resumo de chatter, rascunho de resposta, descrição de produto, classificação de lead, tradução. Compatível com Anthropic e OpenAI, cliente usa a própria chave | 3 | 2 | 5 | 149 |
-| 8 | **Helpdesk Community**: tickets por e-mail/portal/site, SLA, estágios, equipes, avaliação do cliente | 4 | 4 | 5 | 149 |
-| 9 | **Approvals Community**: tipos de aprovação configuráveis, multinível por faixa de valor, aplica a compras, vendas, despesas e modelos custom | 3 | 3 | 4 | 99 |
+| 8 | **Helpdesk Community** (risco: clone de Enterprise): tickets por e-mail/portal/site, SLA, estágios, equipes, avaliação do cliente | 4 | 4 | 5 | 149 |
+| 9 | **Approvals Community** (risco: clone de Enterprise): tipos de aprovação configuráveis, multinível por faixa de valor, aplica a compras, vendas, despesas e modelos custom | 3 | 3 | 4 | 99 |
 | 10 | **Portal & Delivery Signature**: assinatura em canvas no portal (orçamento, fatura) e na entrega, salva no PDF | 2 | 3 | 4 | 69 |
-| 11 | **Documents Lite (DMS)**: pastas, tags, versões, vínculo a qualquer registro, pré-visualização, compartilhamento por link | 4 | 3 | 4 | 129 |
+| 11 | **Documents Lite (DMS)** (risco: clone de Enterprise): pastas, tags, versões, vínculo a qualquer registro, pré-visualização, compartilhamento por link | 4 | 3 | 4 | 129 |
 | 12 | **Import/Export Pro**: XLSX com mapeamento salvo, pré-visualização de erros, atualização por chave externa, export agendado | 3 | 3 | 4 | 99 |
 
 ## Tier 3: alto valor, esforço alto (depois de ter caixa e reviews)
 
 | # | Módulo | Esforço | Conc. | Pot. | USD |
 |---|--------|---------|-------|------|-----|
-| 13 | **Gantt View Community**: view Gantt OWL para Projeto, Manufatura e qualquer modelo com datas | 5 | 3 | 5 | 149 |
-| 14 | **Barcode Community**: recepção, entrega, inventário e transferência por leitor de código de barras no navegador | 4 | 4 | 5 | 129 |
+| 13 | **Gantt View Community** (risco: clone de Enterprise): view Gantt OWL para Projeto, Manufatura e qualquer modelo com datas | 5 | 3 | 5 | 149 |
+| 14 | **Barcode Community** (risco: clone de Enterprise): recepção, entrega, inventário e transferência por leitor de código de barras no navegador | 4 | 4 | 5 | 129 |
 | 15 | **Dynamic Dashboards**: cards, gráficos, filtros e metas sem código | 5 | 5 | 4 | 149 |
 | 16 | **Label Designer**: etiquetas ZPL/PDF com campos arrastáveis, código de barras, impressão em lote | 4 | 3 | 4 | 149 |
 | 17 | **Shipping Connectors** (DHL, UPS, FedEx): cotação e etiqueta. APIs gratuitas, mas exige conta sandbox e dá muito suporte | 4 | 4 | 4 | 199 |

@@ -9,7 +9,7 @@ Ordem pensada para gerar receita cedo, com módulos de uso global e pagamento ú
 - [ ] Modelo de página de app (descrição em inglês, screenshots, ícone)
 
 ## Fase 1: Admin Toolkit (6 a 8 semanas)
-- [ ] `access_control_pro`
+- [x] `access_control_pro` (19.0, 14 testes, validado no navegador)
 - [ ] `auto_backup_cloud`
 - [ ] `login_audit_sessions`
 - [ ] `field_audit_trail`

@@ -1,0 +1,480 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 11:22+0000\n"
+"PO-Revision-Date: 2026-12-03 11:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/base.py:0
+msgid "%(message)s (model %(model)s, Access Control Pro)"
+msgstr "%(message)s (modelo %(model)s, Access Control Pro)"
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid ""
+"<span class=\"text-muted ms-2\">Loads every named button of the model's "
+"form, list and kanban views. Tick \"Hide\" on the ones to remove.</span>"
+msgstr ""
+"<span class=\"text-muted ms-2\">Carrega todos os botões nomeados das visões "
+"de formulário, lista e kanban do modelo. Marque \"Ocultar\" nos que deseja "
+"remover.</span>"
+
+#. module: access_control_pro
+#: model:ir.model.constraint,message:access_control_pro.constraint_access_control_rule_field_field_uniq
+msgid "A field can only appear once per rule."
+msgstr "Um campo só pode aparecer uma vez por regra."
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/access_control_rule.py:0
+msgid "A group cannot be both restricted and exempt in the same rule."
+msgstr "Um grupo não pode ser restrito e isento na mesma regra."
+
+#. module: access_control_pro
+#: model:ir.ui.menu,name:access_control_pro.menu_access_control_pro
+msgid "Access Control Pro"
+msgstr "Access Control Pro"
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/access_control_rule.py:0
+msgid ""
+"Access Control Pro rules cannot restrict their own configuration models."
+msgstr ""
+"Regras do Access Control Pro não podem restringir seus próprios modelos de "
+"configuração."
+
+#. module: access_control_pro
+#: model:ir.model,name:access_control_pro.model_access_control_rule
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Access Control Rule"
+msgstr "Regra de Controle de Acesso"
+
+#. module: access_control_pro
+#: model:ir.model,name:access_control_pro.model_access_control_rule_button
+msgid "Access Control Rule: Button"
+msgstr "Regra de Controle de Acesso: Botão"
+
+#. module: access_control_pro
+#: model:ir.model,name:access_control_pro.model_access_control_rule_field
+msgid "Access Control Rule: Field"
+msgstr "Regra de Controle de Acesso: Campo"
+
+#. module: access_control_pro
+#: model:ir.actions.act_window,name:access_control_pro.action_access_control_rule
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_list
+msgid "Access Control Rules"
+msgstr "Regras de Controle de Acesso"
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Actions"
+msgstr "Ações"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__active
+msgid "Active"
+msgstr "Ativo"
+
+#. module: access_control_pro
+#: model:ir.model.fields,help:access_control_pro.field_access_control_rule__hide_export
+#: model:ir.model.fields,help:access_control_pro.field_access_control_rule__hide_import
+msgid "Always enforced on the server."
+msgstr "Sempre aplicado no servidor."
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__group_ids
+msgid "Applies To"
+msgstr "Aplica-se a"
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_search
+msgid "Archived"
+msgstr "Arquivado"
+
+#. module: access_control_pro
+#: model:ir.model,name:access_control_pro.model_base
+msgid "Base"
+msgstr ""
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__name
+msgid "Button Name"
+msgstr "Nome do Botão"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__button_line_ids
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Buttons"
+msgstr "Botões"
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/access_control_rule.py:0
+msgid "Choose a model first."
+msgstr "Escolha um modelo primeiro."
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/access_control_rule.py:0
+msgid "Choose at least one restriction for field %s."
+msgstr "Escolha ao menos uma restrição para o campo %s."
+
+#. module: access_control_pro
+#: model_terms:ir.actions.act_window,help:access_control_pro.action_access_control_rule
+msgid "Create your first access control rule"
+msgstr "Crie sua primeira regra de controle de acesso"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__create_uid
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__create_uid
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__create_date
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__create_date
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Data"
+msgstr "Dados"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__hide_archive
+msgid "Disable Archive / Unarchive"
+msgstr "Desabilitar Arquivar / Desarquivar"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__hide_create
+msgid "Disable Create"
+msgstr "Desabilitar Criar"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__hide_delete
+msgid "Disable Delete"
+msgstr "Desabilitar Excluir"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__hide_duplicate
+msgid "Disable Duplicate"
+msgstr "Desabilitar Duplicar"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__hide_edit
+msgid "Disable Edit"
+msgstr "Desabilitar Editar"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__hide_export
+msgid "Disable Export"
+msgstr "Desabilitar Exportar"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__hide_import
+msgid "Disable Import"
+msgstr "Desabilitar Importar"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__display_name
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__display_name
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__display_name
+#: model:ir.model.fields,field_description:access_control_pro.field_ir_ui_menu__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__strict
+msgid "Enforce on Server"
+msgstr "Aplicar no Servidor"
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_search
+msgid "Enforced on Server"
+msgstr "Aplicada no Servidor"
+
+#. module: access_control_pro
+#: model:ir.model.fields,help:access_control_pro.field_access_control_rule__readonly_all
+msgid "Every form and list of the model becomes read-only for the group."
+msgstr "Todo formulário e lista do modelo fica somente leitura para o grupo."
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__exempt_group_ids
+msgid "Except"
+msgstr "Exceto"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__field_id
+msgid "Field"
+msgstr "Campo"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__field_name
+msgid "Field Name"
+msgstr "Nome do Campo"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__field_line_ids
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Fields"
+msgstr "Campos"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__view_type
+msgid "Found In"
+msgstr "Encontrado em"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__menu_ids
+msgid "Hidden Menus"
+msgstr "Menus Ocultos"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__hide
+msgid "Hide"
+msgstr "Ocultar"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__id
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__id
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__id
+#: model:ir.model.fields,field_description:access_control_pro.field_ir_ui_menu__id
+msgid "ID"
+msgstr ""
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__invisible
+msgid "Invisible"
+msgstr "Invisível"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__label
+msgid "Label"
+msgstr "Rótulo"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__write_uid
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__write_uid
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__write_date
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__write_date
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: access_control_pro
+#: model:ir.model,name:access_control_pro.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menu"
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Menus"
+msgstr "Menus"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__model_id
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__model_id
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_search
+msgid "Model"
+msgstr "Modelo"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__model_name
+msgid "Model Name"
+msgstr "Nome do Modelo"
+
+#. module: access_control_pro
+#: model:ir.model.fields,help:access_control_pro.field_access_control_rule__model_id
+#: model:ir.model.fields,help:access_control_pro.field_access_control_rule_field__model_id
+msgid ""
+"Model whose views and operations are restricted. Leave empty for a rule that"
+" only hides menus."
+msgstr ""
+"Modelo cujas visões e operações são restritas. Deixe vazio para uma regra "
+"que só oculta menus."
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__notes
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Notes"
+msgstr "Observações"
+
+#. module: access_control_pro
+#: model_terms:ir.actions.act_window,help:access_control_pro.action_access_control_rule
+msgid ""
+"Pick a model and a user group, then choose which fields, buttons, menus and "
+"actions that group should not see or use."
+msgstr ""
+"Escolha um modelo e um grupo de usuários e defina quais campos, botões, "
+"menus e ações esse grupo não deve ver ou usar."
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__readonly
+msgid "Read-only"
+msgstr "Somente leitura"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__readonly_all
+msgid "Read-only Views"
+msgstr "Visões Somente Leitura"
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Records"
+msgstr "Registros"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__required
+msgid "Required"
+msgstr "Obrigatório"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__rule_id
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_field__rule_id
+msgid "Rule"
+msgstr "Regra"
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Scan buttons from views"
+msgstr "Buscar botões nas visões"
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Scope"
+msgstr "Escopo"
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule__sequence
+msgid "Sequence"
+msgstr "Sequência"
+
+#. module: access_control_pro
+#: model:ir.model.fields,help:access_control_pro.field_access_control_rule__group_ids
+msgid "The rule applies to users who belong to at least one of these groups."
+msgstr ""
+"A regra se aplica aos usuários que pertencem a pelo menos um destes grupos."
+
+#. module: access_control_pro
+#: model:ir.model.fields,help:access_control_pro.field_access_control_rule__menu_ids
+msgid ""
+"These menus, and all their sub-menus, are hidden for the restricted groups."
+msgstr ""
+"Estes menus, e todos os seus submenus, ficam ocultos para os grupos "
+"restritos."
+
+#. module: access_control_pro
+#: model:ir.model.fields,field_description:access_control_pro.field_access_control_rule_button__button_type
+msgid "Type"
+msgstr "Tipo"
+
+#. module: access_control_pro
+#: model:ir.model.fields,help:access_control_pro.field_access_control_rule__exempt_group_ids
+msgid "Users in any of these groups are never affected by the rule."
+msgstr "Usuários em qualquer um destes grupos nunca são afetados pela regra."
+
+#. module: access_control_pro
+#: model:ir.model.fields,help:access_control_pro.field_access_control_rule_button__name
+msgid ""
+"Value of the 'name' attribute of the button in the view (the method or "
+"action it triggers)."
+msgstr ""
+"Valor do atributo 'name' do botão na visão (o método ou ação que ele "
+"dispara)."
+
+#. module: access_control_pro
+#: model:ir.model.fields,help:access_control_pro.field_access_control_rule__strict
+msgid ""
+"When enabled, the restrictions are also enforced by the ORM: writing a read-only field, creating, editing, deleting, duplicating or archiving a record raises an access error, even through RPC, imports or custom code running as the restricted user.\n"
+"Leave it disabled if other business flows (e.g. confirming an order) must still be able to update the restricted fields on behalf of the user."
+msgstr ""
+"Quando habilitado, as restrições também são aplicadas pelo ORM: gravar um campo somente leitura, criar, editar, excluir, duplicar ou arquivar um registro gera erro de acesso, inclusive via RPC, importações ou código personalizado executado como o usuário restrito.\n"
+"Deixe desabilitado se outros fluxos de negócio (ex.: confirmar um pedido) ainda precisarem atualizar os campos restritos em nome do usuário."
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Who"
+msgstr "Quem"
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "Why does this rule exist?"
+msgstr "Por que esta regra existe?"
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/base.py:0
+msgid "You are not allowed to archive these records."
+msgstr "Você não tem permissão para arquivar estes registros."
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/base.py:0
+msgid "You are not allowed to create records."
+msgstr "Você não tem permissão para criar registros."
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/base.py:0
+msgid "You are not allowed to delete these records."
+msgstr "Você não tem permissão para excluir estes registros."
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/base.py:0
+msgid "You are not allowed to duplicate these records."
+msgstr "Você não tem permissão para duplicar estes registros."
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/base.py:0
+msgid "You are not allowed to export these records."
+msgstr "Você não tem permissão para exportar estes registros."
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/base.py:0
+msgid "You are not allowed to import records."
+msgstr "Você não tem permissão para importar registros."
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/base.py:0
+msgid "You are not allowed to modify these records."
+msgstr "Você não tem permissão para modificar estes registros."
+
+#. module: access_control_pro
+#. odoo-python
+#: code:addons/access_control_pro/models/base.py:0
+msgid "You are not allowed to unarchive these records."
+msgstr "Você não tem permissão para desarquivar estes registros."
+
+#. module: access_control_pro
+#: model_terms:ir.ui.view,arch_db:access_control_pro.view_access_control_rule_form
+msgid "e.g. Sales users: lock prices on quotations"
+msgstr "ex.: Usuários de vendas: travar preços nas cotações"

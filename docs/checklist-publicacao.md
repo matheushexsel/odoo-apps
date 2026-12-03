@@ -1,5 +1,22 @@
 # Checklist de publicação na Odoo App Store
 
+## Vendor Guidelines da Odoo (obrigatório)
+- [ ] `name` com no máximo 25 caracteres, sem adjetivos nem nome da empresa.
+- [ ] `version` no formato `19.0.x.y.z`, incrementada a cada release. Beta usa `< 1.0`.
+- [ ] `license` definida (OPL-1 para pago). Sem licença, o app perde pontos no ranking.
+- [ ] `depends` só com módulos existentes: dependência inexistente derruba o scan do repositório inteiro.
+- [ ] `price` (mínimo 9 EUR) e `currency` (só EUR ou USD; outra moeda quebra o scan).
+- [ ] `support` com e-mail real: a Odoo exige que o autor resolva bugs de app pago.
+- [ ] Descrição e screenshots em inglês.
+- [ ] Nenhum link externo na descrição, exceto YouTube e Teams. Nada de promoção ou outra loja.
+- [ ] Sem JavaScript, modais, widgets ou CSS nocivo na descrição. Só classes Bootstrap.
+- [ ] Sem chave de ativação, sem servidor de licença, sem código ofuscado.
+- [ ] Não clonar app Enterprise. Não alterar portal vs. interno nem a verificação de assinatura Enterprise.
+- [ ] Instalável só copiando a pasta para o addons path.
+- [ ] Se usar serviço externo, declarar na descrição e no manifesto e pedir opt-in.
+- [ ] Mesmo nome técnico em todas as versões do Odoo.
+- [ ] Ícone e capa presentes, descrição em HTML (critérios de pontuação 5/5).
+
 ## Código
 - [ ] `__manifest__.py` com `name`, `summary`, `version` (`19.0.1.0.0`), `license: 'OPL-1'`, `price`, `currency: 'USD'`, `author`, `website`, `support`, `images` (capa), `category`.
 - [ ] `LICENSE` com o texto da OPL-1 dentro da pasta do módulo.

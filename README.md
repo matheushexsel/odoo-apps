@@ -1,4 +1,4 @@
-# odoomodules
+# odoo-apps
 
 Coleção de módulos para a [Odoo App Store](https://apps.odoo.com), desenvolvidos
 para venda. Foco em módulos pequenos, autocontidos, sem dependência de APIs pagas
@@ -17,12 +17,18 @@ Segue a convenção da comunidade Odoo: **uma branch por versão do Odoo**.
 A raiz do repositório é um `addons_path`: cada pasta de primeiro nível é um módulo.
 
 ```
-odoomodules/
+odoo-apps/
 ├── docs/                 # ideias, monetização, roadmap, checklist de publicação
 ├── tools/                # scripts de apoio (scaffold de módulo, build do zip)
 ├── docker-compose.yml    # Odoo 19 + Postgres para testar localmente
 └── <nome_do_modulo>/     # um diretório por módulo (manifest, models, views, static)
 ```
+
+## Módulos
+
+| Módulo | Versão | Status | Preço (USD) |
+|--------|--------|--------|-------------|
+| [`access_control_pro`](access_control_pro/) | 19.0 | pronto para publicar | 49.90 |
 
 ## Documentos
 
