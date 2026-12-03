@@ -12,7 +12,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ODOO_VERSION = "19.0"
 AUTHOR = "Matheus Hexsel"
-WEBSITE = "https://github.com/matheushexsel/odoomodules"
+WEBSITE = "https://github.com/matheushexsel/odoo-apps"
 
 MANIFEST = '''{{
     "name": "{name}",
