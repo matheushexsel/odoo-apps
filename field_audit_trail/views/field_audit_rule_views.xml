@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_field_audit_rule_form" model="ir.ui.view">
+        <field name="name">field.audit.rule.form</field>
+        <field name="model">field.audit.rule</field>
+        <field name="arch" type="xml">
+            <form string="Audit Rule">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="log_count" widget="statinfo" string="Logs"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Customers"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="model_name" groups="base.group_no_one"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Events">
+                            <field name="log_create"/>
+                            <field name="log_write"/>
+                            <field name="log_unlink"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fields" name="fields">
+                            <group>
+                                <field name="all_fields"/>
+                            </group>
+                            <field name="field_ids" invisible="all_fields" widget="many2many" options="{'no_create': True}">
+                                <list>
+                                    <field name="field_description"/>
+                                    <field name="name"/>
+                                    <field name="ttype"/>
+                                </list>
+                            </field>
+                            <p class="text-muted" invisible="not all_fields">
+                                Every stored field of the model is watched, except technical fields
+                                (creation and update stamps, chatter, activities, one2many lists).
+                            </p>
+                        </page>
+                        <page string="Users" name="users">
+                            <group>
+                                <field name="group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                <p class="text-muted" colspan="2">
+                                    Leave empty to audit everyone: interface, API, imports and scheduled actions alike.
+                                </p>
+                            </group>
+                        </page>
+                        <page string="Retention" name="retention">
+                            <group>
+                                <field name="retention_days"/>
+                                <p class="text-muted" colspan="2">
+                                    A daily scheduled action deletes entries older than the retention. 0 keeps them forever.
+                                </p>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Why this model is audited, who asked for it..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_field_audit_rule_list" model="ir.ui.view">
+        <field name="name">field.audit.rule.list</field>
+        <field name="model">field.audit.rule</field>
+        <field name="arch" type="xml">
+            <list string="Audit Rules" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="all_fields"/>
+                <field name="log_create"/>
+                <field name="log_write"/>
+                <field name="log_unlink"/>
+                <field name="retention_days"/>
+                <field name="log_count"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_field_audit_rule_search" model="ir.ui.view">
+        <field name="name">field.audit.rule.search</field>
+        <field name="model">field.audit.rule</field>
+        <field name="arch" type="xml">
+            <search string="Audit Rules">
+                <field name="name"/>
+                <field name="model_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_field_audit_rule" model="ir.actions.act_window">
+        <field name="name">Audit Rules</field>
+        <field name="res_model">field.audit.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Audit your first model</p>
+            <p>Pick a model and the fields to watch. From then on every creation, update and deletion is recorded with the old and new values.</p>
+        </field>
+    </record>
+</odoo>

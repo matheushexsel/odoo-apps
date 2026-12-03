@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Logs (one per record and operation) -->
+    <record id="view_field_audit_log_list" model="ir.ui.view">
+        <field name="name">field.audit.log.list</field>
+        <field name="model">field.audit.log</field>
+        <field name="arch" type="xml">
+            <list string="Audit Logs" create="false" edit="false" import="false"
+                  decoration-success="action == 'create'" decoration-danger="action == 'unlink'">
+                <field name="date"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="user_name" optional="hide"/>
+                <field name="model_description" string="Model"/>
+                <field name="model_name" optional="hide"/>
+                <field name="res_name"/>
+                <field name="res_id" optional="hide"/>
+                <field name="action" widget="badge" decoration-success="action == 'create'" decoration-info="action == 'write'" decoration-danger="action == 'unlink'"/>
+                <field name="line_count"/>
+                <field name="origin" optional="show"/>
+                <field name="ip_address" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_field_audit_log_form" model="ir.ui.view">
+        <field name="name">field.audit.log.form</field>
+        <field name="model">field.audit.log</field>
+        <field name="arch" type="xml">
+            <form string="Audit Log" create="false" edit="false">
+                <header>
+                    <button name="action_open_record" type="object" string="Open Record" class="btn-primary" icon="fa-external-link" invisible="action == 'unlink'"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="display_name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_description" string="Model"/>
+                            <field name="model_name"/>
+                            <field name="res_id"/>
+                            <field name="res_name"/>
+                            <field name="action"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="user_id" widget="many2one_avatar_user" invisible="not user_id"/>
+                            <field name="user_name" invisible="user_id"/>
+                            <field name="origin"/>
+                            <field name="ip_address"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="rule_id"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list create="false" edit="false" delete="false">
+                            <field name="field_label"/>
+                            <field name="field_name" optional="hide"/>
+                            <field name="field_type" optional="hide"/>
+                            <field name="old_value"/>
+                            <field name="new_value"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_field_audit_log_search" model="ir.ui.view">
+        <field name="name">field.audit.log.search</field>
+        <field name="model">field.audit.log</field>
+        <field name="arch" type="xml">
+            <search string="Audit Logs">
+                <field name="res_name" string="Record"/>
+                <field name="model_description" string="Model"/>
+                <field name="model_name"/>
+                <field name="user_id"/>
+                <field name="ip_address"/>
+                <filter name="today" string="Today" domain="[('date', '>=', 'today')]"/>
+                <filter name="last_week" string="Last 7 Days" domain="[('date', '>=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="created" string="Created" domain="[('action', '=', 'create')]"/>
+                <filter name="updated" string="Updated" domain="[('action', '=', 'write')]"/>
+                <filter name="deleted" string="Deleted" domain="[('action', '=', 'unlink')]"/>
+                <separator/>
+                <filter name="mine" string="My Changes" domain="[('user_id', '=', uid)]"/>
+                <filter name="ui" string="Web Interface" domain="[('origin', '=', 'ui')]"/>
+                <filter name="api" string="API / RPC" domain="[('origin', '=', 'api')]"/>
+                <filter name="import" string="Imports" domain="[('origin', '=', 'import')]"/>
+                <filter name="cron" string="Scheduled Actions" domain="[('origin', '=', 'cron')]"/>
+                <separator/>
+                <filter name="group_by_user" string="User" context="{'group_by': 'user_id'}"/>
+                <filter name="group_by_model" string="Model" context="{'group_by': 'model_description'}"/>
+                <filter name="group_by_action" string="Action" context="{'group_by': 'action'}"/>
+                <filter name="group_by_day" string="Day" context="{'group_by': 'date:day'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_field_audit_log" model="ir.actions.act_window">
+        <field name="name">Audit Logs</field>
+        <field name="res_model">field.audit.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_last_week': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No change recorded yet</p>
+            <p>Create an audit rule, then every creation, update and deletion on the audited models shows up here.</p>
+        </field>
+    </record>
+
+    <!-- Changes (one per field) -->
+    <record id="view_field_audit_log_line_list" model="ir.ui.view">
+        <field name="name">field.audit.log.line.list</field>
+        <field name="model">field.audit.log.line</field>
+        <field name="arch" type="xml">
+            <list string="Changes" create="false" edit="false" import="false"
+                  decoration-success="action == 'create'" decoration-danger="action == 'unlink'">
+                <field name="date"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="model_description" string="Model" optional="show"/>
+                <field name="res_name" string="Record"/>
+                <field name="action" widget="badge" decoration-success="action == 'create'" decoration-info="action == 'write'" decoration-danger="action == 'unlink'"/>
+                <field name="field_label" string="Field"/>
+                <field name="old_value"/>
+                <field name="new_value"/>
+                <field name="origin" optional="hide"/>
+                <field name="log_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <button name="action_open_record" type="object" string="Open" icon="fa-external-link" class="btn-link" invisible="action == 'unlink'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_field_audit_log_line_form" model="ir.ui.view">
+        <field name="name">field.audit.log.line.form</field>
+        <field name="model">field.audit.log.line</field>
+        <field name="arch" type="xml">
+            <form string="Change" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="log_id"/>
+                            <field name="model_description" string="Model"/>
+                            <field name="res_name" string="Record"/>
+                            <field name="action"/>
+                            <field name="field_label" string="Field"/>
+                            <field name="field_name"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="user_id"/>
+                            <field name="origin"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="old_value"/>
+                        <field name="new_value"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_field_audit_log_line_pivot" model="ir.ui.view">
+        <field name="name">field.audit.log.line.pivot</field>
+        <field name="model">field.audit.log.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Changes">
+                <field name="user_id" type="row"/>
+                <field name="date" interval="day" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_field_audit_log_line_graph" model="ir.ui.view">
+        <field name="name">field.audit.log.line.graph</field>
+        <field name="model">field.audit.log.line</field>
+        <field name="arch" type="xml">
+            <graph string="Changes" type="bar">
+                <field name="date" interval="day"/>
+                <field name="user_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_field_audit_log_line_search" model="ir.ui.view">
+        <field name="name">field.audit.log.line.search</field>
+        <field name="model">field.audit.log.line</field>
+        <field name="arch" type="xml">
+            <search string="Changes">
+                <field name="res_name" string="Record"/>
+                <field name="field_label" string="Field"/>
+                <field name="old_value"/>
+                <field name="new_value"/>
+                <field name="model_description" string="Model"/>
+                <field name="user_id"/>
+                <filter name="today" string="Today" domain="[('date', '>=', 'today')]"/>
+                <filter name="last_week" string="Last 7 Days" domain="[('date', '>=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="created" string="Created" domain="[('action', '=', 'create')]"/>
+                <filter name="updated" string="Updated" domain="[('action', '=', 'write')]"/>
+                <filter name="deleted" string="Deleted" domain="[('action', '=', 'unlink')]"/>
+                <separator/>
+                <filter name="mine" string="My Changes" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="group_by_user" string="User" context="{'group_by': 'user_id'}"/>
+                <filter name="group_by_model" string="Model" context="{'group_by': 'model_description'}"/>
+                <filter name="group_by_record" string="Record" context="{'group_by': 'res_name'}"/>
+                <filter name="group_by_field" string="Field" context="{'group_by': 'field_label'}"/>
+                <filter name="group_by_log" string="Operation" context="{'group_by': 'log_id'}"/>
+                <filter name="group_by_day" string="Day" context="{'group_by': 'date:day'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_field_audit_log_line" model="ir.actions.act_window">
+        <field name="name">Changes</field>
+        <field name="res_model">field.audit.log.line</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No change recorded yet</p>
+            <p>Each line is one field change: old value, new value, who and when.</p>
+        </field>
+    </record>
+</odoo>

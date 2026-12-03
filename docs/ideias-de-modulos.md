@@ -22,7 +22,7 @@ Pontuação: Esforço (1 fácil a 5 difícil), Concorrência (1 pouca a 5 muita)
 | 1 | **Access Control Pro**: ocultar/travar campos, botões, menus, ações (export, duplicar, arquivar) por grupo, sem código | 3 | 4 | 5 | 129 |
 | 2 | **Auto Backup Cloud** (feito): pasta local, SFTP, S3 e compatíveis (MinIO, B2, R2, Wasabi); rotação, criptografia AES-256, alerta por e-mail, teste de conexão, download e restauração em novo banco. Google Drive e Dropbox ficam para uma versão futura (exigem OAuth) | 3 | 4 | 4 | 69 |
 | 3 | **Login Audit & Sessions**: IP, dispositivo, falhas, limite de sessões, logout remoto, alerta de IP novo | 2 | 3 | 4 | 69 |
-| 4 | **Field Audit Trail**: quem mudou o quê, valor antigo/novo, em qualquer modelo, com busca e export | 2 | 3 | 4 | 79 |
+| 4 | **Field Audit Trail** (feito): quem mudou o quê, valor antigo/novo, em qualquer modelo; criação, atualização e exclusão com snapshot; origem (web, API, importação, cron) e IP; botão Histórico; retenção; multiempresa. Publicado a 59 USD para entrar abaixo dos concorrentes | 2 | 3 | 4 | 59 |
 | 5 | **Scheduled Reports**: qualquer PDF ou export de lista por e-mail em cron, com filtro salvo | 2 | 3 | 4 | 69 |
 | 6 | **Security Pack**: política de senha, OTP por e-mail, whitelist de IP, expiração de sessão por inatividade | 2 | 3 | 3 | 59 |
 
@@ -86,7 +86,7 @@ Mantidos como ideia, fora do foco atual:
 
 1. Access Control Pro (maior potencial, prova o processo da loja).
 2. Auto Backup Cloud.
-3. Login Audit & Sessions + Field Audit Trail (compartilham código).
+3. Field Audit Trail (feito) e Login Audit & Sessions.
 4. Scheduled Reports + Security Pack.
 5. AI Assistant (demanda em alta, pouca concorrência boa).
 6. Approvals, Signature, Helpdesk.

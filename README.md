@@ -30,6 +30,7 @@ odoo-apps/
 |--------|--------|--------|-------------|
 | [`access_control_pro`](access_control_pro/) | 19.0 | pronto para publicar | 49.90 |
 | [`auto_backup_cloud`](auto_backup_cloud/) | 19.0 | pronto para publicar | 69.00 |
+| [`field_audit_trail`](field_audit_trail/) | 19.0 | pronto para publicar | 59.00 |
 
 ## Documentos
 

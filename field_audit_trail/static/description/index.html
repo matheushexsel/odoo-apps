@@ -1,0 +1,121 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Field Audit Trail</h2>
+            <h3 class="oe_slogan">Who changed what, and when. Old and new value of any field, on any model, without a line of code.</h3>
+        </div>
+        <div class="oe_span12">
+            <img class="oe_picture oe_screenshot" src="banner.png" alt="Field Audit Trail"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">The problem</h2>
+            <p class="oe_mt32">
+                A customer's bank account was changed, a discount appeared on a quotation, a product
+                cost was edited, a contact was deleted. The chatter only tracks a handful of fields, says
+                nothing about deletions, and is silent about the API, imports and scheduled actions.
+                When the question "who did this?" comes up, there is no answer.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">The solution</h2>
+        </div>
+        <div class="oe_span6">
+            <h3>Any model, the fields you choose</h3>
+            <p>Create a rule, pick a model (contacts, products, invoices, users, your own models), then tick the fields to watch or simply watch <strong>all fields</strong>. Technical fields such as creation stamps and chatter are skipped automatically.</p>
+            <h3>Creations, updates and deletions</h3>
+            <p>Every creation stores the initial values, every update stores the old and the new value of each changed field, and every deletion keeps a <strong>full snapshot</strong> of the record, so nothing disappears without a trace.</p>
+            <h3>Readable values</h3>
+            <p>Related records are stored by name, selections by their label, booleans as Yes/No, dates in the user's time zone, files as their size, HTML as plain text. No ids to decode.</p>
+        </div>
+        <div class="oe_span6">
+            <h3>Who, when, from where</h3>
+            <p>User, date and time, origin (web interface, API, import, scheduled action, server code) and IP address are recorded on every entry. Optionally audit only the users of chosen groups.</p>
+            <h3>History at hand</h3>
+            <p>A <strong>History</strong> button appears on the form of every audited model, and an <strong>Audit History</strong> entry in the Action menu of its list, so anyone with the Viewer role sees the timeline of one or several records in a click.</p>
+            <h3>Tamper-proof and tidy</h3>
+            <p>Logs cannot be edited and only audit managers may delete them. A retention per rule purges old entries every day. Record rules keep each company's logs to its own users.</p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Screenshots</h2>
+        </div>
+        <div class="oe_span6">
+            <img class="oe_picture oe_screenshot" src="screenshot_rule.png" alt="Audit rule"/>
+            <p class="text-center">One rule per model: fields, events, users, retention.</p>
+        </div>
+        <div class="oe_span6">
+            <img class="oe_picture oe_screenshot" src="screenshot_history.png" alt="History of a record"/>
+            <p class="text-center">History of a contact, one group per operation.</p>
+        </div>
+        <div class="oe_span6">
+            <img class="oe_picture oe_screenshot" src="screenshot_logs.png" alt="Audit logs"/>
+            <p class="text-center">Audit logs: filters by user, model, action, origin and date.</p>
+        </div>
+        <div class="oe_span6">
+            <img class="oe_picture oe_screenshot" src="screenshot_changes.png" alt="Changes"/>
+            <p class="text-center">Changes, one line per field, with pivot and graph views.</p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">How it works</h2>
+        </div>
+        <div class="oe_span4">
+            <h3>1. Create a rule</h3>
+            <p>Settings &rsaquo; Audit Trail &rsaquo; Audit Rules. Choose the model and the fields. Save.</p>
+        </div>
+        <div class="oe_span4">
+            <h3>2. Work as usual</h3>
+            <p>From then on every creation, update and deletion of that model is recorded, whoever or whatever makes it.</p>
+        </div>
+        <div class="oe_span4">
+            <h3>3. Answer any question</h3>
+            <p>Open the History of a record, browse the Audit Logs, or analyse the Changes per user, field or day. Export to Excel when needed.</p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Details that matter</h2>
+            <ul class="oe_mt32">
+                <li>Two roles: <strong>Viewer</strong> (reads logs, sees the History button) and <strong>Manager</strong> (configures rules, purges logs). Administrators are managers.</li>
+                <li>Binary fields never store the file content, only its size.</li>
+                <li>Rules for transient models, abstract models and the technical tables of Odoo (attachments, mail, sessions, cron) are refused.</li>
+                <li>One query per batch: creating or updating hundreds of records at once produces one log per record with a handful of queries.</li>
+                <li>Depends only on <em>base</em> and <em>web</em>. No JavaScript, no external library, no change to your existing views.</li>
+                <li>Works on Odoo Community and Enterprise. English and Brazilian Portuguese included.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Support</h2>
+            <p class="oe_mt32 text-center">
+                One-time payment per Odoo version, free updates within the version.
+                Questions and bug reports: write to the support e-mail listed on this page and you get an answer within two business days.
+            </p>
+        </div>
+    </div>
+</section>

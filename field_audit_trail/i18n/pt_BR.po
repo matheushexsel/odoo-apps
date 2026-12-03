@@ -1,0 +1,722 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 19:45+0000\n"
+"PO-Revision-Date: 2026-12-03 19:45+0000\n"
+"Last-Translator: Matheus Hexsel\n"
+"Language-Team: \n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/base.py:0
+msgid "... and %s more"
+msgstr "... e mais %s"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid ""
+"A daily scheduled action deletes entries older than the retention. 0 keeps "
+"them forever."
+msgstr ""
+"Uma ação agendada diária exclui as entradas mais antigas que a retenção. 0 "
+"mantém para sempre."
+
+#. module: field_audit_trail
+#: model:ir.model.fields.selection,name:field_audit_trail.selection__field_audit_log__origin__api
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "API / RPC"
+msgstr "API / RPC"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__action
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__action
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Action"
+msgstr "Ação"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__active
+msgid "Active"
+msgstr "Ativo"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__all_fields
+msgid "All Fields"
+msgstr "Todos os campos"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_rule.py:0
+msgid ""
+"An audit rule cannot be duplicated: there is one rule per model. Create a "
+"new rule instead."
+msgstr ""
+"Uma regra de auditoria não pode ser duplicada: existe uma regra por modelo. "
+"Crie uma nova regra."
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_search
+msgid "Archived"
+msgstr "Arquivado"
+
+#. module: field_audit_trail
+#: model:ir.model,name:field_audit_trail.model_field_audit_log_line
+msgid "Audit Change"
+msgstr "Alteração auditada"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_rule.py:0
+msgid "Audit History"
+msgstr "Histórico de auditoria"
+
+#. module: field_audit_trail
+#: model:ir.model,name:field_audit_trail.model_field_audit_log
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_form
+msgid "Audit Log"
+msgstr "Registro de auditoria"
+
+#. module: field_audit_trail
+#: model:ir.actions.act_window,name:field_audit_trail.action_field_audit_log
+#: model:ir.ui.menu,name:field_audit_trail.menu_field_audit_log
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_list
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Audit Logs"
+msgstr "Registros de auditoria"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid "Audit Rule"
+msgstr "Regra de auditoria"
+
+#. module: field_audit_trail
+#: model:ir.actions.act_window,name:field_audit_trail.action_field_audit_rule
+#: model:ir.ui.menu,name:field_audit_trail.menu_field_audit_rule
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_list
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_search
+msgid "Audit Rules"
+msgstr "Regras de auditoria"
+
+#. module: field_audit_trail
+#: model:ir.module.category,name:field_audit_trail.module_category_field_audit
+#: model:ir.ui.menu,name:field_audit_trail.menu_field_audit_root
+#: model:res.groups.privilege,name:field_audit_trail.privilege_field_audit
+msgid "Audit Trail"
+msgstr "Trilha de auditoria"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_log.py:0
+msgid "Audit logs cannot be modified."
+msgstr "Registros de auditoria não podem ser modificados."
+
+#. module: field_audit_trail
+#: model_terms:ir.actions.act_window,help:field_audit_trail.action_field_audit_rule
+msgid "Audit your first model"
+msgstr "Audite o seu primeiro modelo"
+
+#. module: field_audit_trail
+#: model:ir.model,name:field_audit_trail.model_base
+msgid "Base"
+msgstr "Base"
+
+#. module: field_audit_trail
+#: model:res.groups,comment:field_audit_trail.group_audit_manager
+msgid "Can configure audit rules and purge audit logs."
+msgstr "Pode configurar regras de auditoria e limpar registros."
+
+#. module: field_audit_trail
+#: model:res.groups,comment:field_audit_trail.group_audit_viewer
+msgid "Can read audit logs and the history of audited records."
+msgstr ""
+"Pode ler os registros de auditoria e o histórico dos registros auditados."
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_form
+msgid "Change"
+msgstr "Alteração"
+
+#. module: field_audit_trail
+#: model:ir.actions.act_window,name:field_audit_trail.action_field_audit_log_line
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__line_ids
+#: model:ir.ui.menu,name:field_audit_trail.menu_field_audit_log_line
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_graph
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_list
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_pivot
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+msgid "Changes"
+msgstr "Alterações"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_rule.py:0
+msgid "Choose at least one event to log: creation, update or deletion."
+msgstr ""
+"Escolha ao menos um evento para registrar: criação, atualização ou exclusão."
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_rule.py:0
+msgid "Choose the fields to watch, or tick 'All Fields'."
+msgstr "Escolha os campos a monitorar ou marque 'Todos os campos'."
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__company_id
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: field_audit_trail
+#: model_terms:ir.actions.act_window,help:field_audit_trail.action_field_audit_log
+msgid ""
+"Create an audit rule, then every creation, update and deletion on the "
+"audited models shows up here."
+msgstr ""
+"Crie uma regra de auditoria e cada criação, atualização e exclusão nos "
+"modelos auditados aparecerá aqui."
+
+#. module: field_audit_trail
+#: model:ir.model.fields.selection,name:field_audit_trail.selection__field_audit_log__action__create
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Created"
+msgstr "Criado"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__create_uid
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__create_uid
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__create_date
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__create_date
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__date
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__date
+msgid "Date"
+msgstr "Data"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Day"
+msgstr "Dia"
+
+#. module: field_audit_trail
+#: model:ir.model.fields.selection,name:field_audit_trail.selection__field_audit_log__action__unlink
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Deleted"
+msgstr "Excluído"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__display_name
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__display_name
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: field_audit_trail
+#: model_terms:ir.actions.act_window,help:field_audit_trail.action_field_audit_log_line
+msgid "Each line is one field change: old value, new value, who and when."
+msgstr ""
+"Cada linha é a alteração de um campo: valor antigo, valor novo, quem e "
+"quando."
+
+#. module: field_audit_trail
+#: model:ir.model.fields,help:field_audit_trail.field_field_audit_rule__retention_days
+msgid ""
+"Entries older than this are deleted by the daily purge. 0 keeps them "
+"forever."
+msgstr ""
+"Entradas mais antigas que isto são excluídas pela limpeza diária. 0 mantém "
+"para sempre."
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid "Events"
+msgstr "Eventos"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid ""
+"Every stored field of the model is watched, except technical fields\n"
+"                                (creation and update stamps, chatter, activities, one2many lists)."
+msgstr ""
+"Todos os campos armazenados do modelo são monitorados, exceto campos "
+"técnicos (datas de criação e atualização, chatter, atividades, listas "
+"one2many)."
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__field_id
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_form
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_list
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+msgid "Field"
+msgstr "Campo"
+
+#. module: field_audit_trail
+#: model:ir.model,name:field_audit_trail.model_field_audit_rule
+msgid "Field Audit Rule"
+msgstr "Regra de auditoria de campos"
+
+#. module: field_audit_trail
+#: model:ir.actions.server,name:field_audit_trail.ir_cron_field_audit_purge_ir_actions_server
+msgid "Field Audit Trail: purge old logs"
+msgstr "Trilha de auditoria: limpar registros antigos"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__field_label
+msgid "Field Label"
+msgstr "Rótulo do campo"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__field_name
+msgid "Field Name"
+msgstr "Nome do campo"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__field_type
+msgid "Field Type"
+msgstr "Tipo do campo"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__field_ids
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid "Fields"
+msgstr "Campos"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/base.py:0
+msgid "File"
+msgstr "Arquivo"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/base.py:0
+msgid "File (%s)"
+msgstr "Arquivo (%s)"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/base.py:0
+msgid "History"
+msgstr "Histórico"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__action_id
+msgid "History Action"
+msgstr "Ação de histórico"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_log.py:0
+msgid "History: %s"
+msgstr "Histórico: %s"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__id
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__id
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__id
+msgid "ID"
+msgstr "ID"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__ip_address
+msgid "IP Address"
+msgstr "Endereço IP"
+
+#. module: field_audit_trail
+#: model:ir.model.fields.selection,name:field_audit_trail.selection__field_audit_log__origin__import
+msgid "Import"
+msgstr "Importação"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Imports"
+msgstr "Importações"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,help:field_audit_trail.field_field_audit_log__user_name
+msgid "Kept even if the user is deleted later."
+msgstr "Mantido mesmo se o usuário for excluído depois."
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Last 7 Days"
+msgstr "Últimos 7 dias"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__write_uid
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__write_uid
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__write_date
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__write_date
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,help:field_audit_trail.field_field_audit_rule__group_ids
+msgid ""
+"Leave empty to audit every user, including scheduled actions and the API."
+msgstr ""
+"Deixe vazio para auditar todos os usuários, incluindo ações agendadas e a "
+"API."
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid ""
+"Leave empty to audit everyone: interface, API, imports and scheduled actions"
+" alike."
+msgstr ""
+"Deixe vazio para auditar todos: interface, API, importações e ações "
+"agendadas."
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__log_id
+msgid "Log"
+msgstr "Registro"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__log_count
+msgid "Log Count"
+msgstr "Quantidade de registros"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__log_create
+msgid "Log Creations"
+msgstr "Registrar criações"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__log_unlink
+msgid "Log Deletions"
+msgstr "Registrar exclusões"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__log_write
+msgid "Log Updates"
+msgstr "Registrar atualizações"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid "Logs"
+msgstr "Registros"
+
+#. module: field_audit_trail
+#: model:res.groups,name:field_audit_trail.group_audit_manager
+msgid "Manager"
+msgstr "Gerente"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__model_id
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__model_id
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_form
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_form
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_list
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_list
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Model"
+msgstr "Modelo"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__model_description
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__model_description
+msgid "Model Description"
+msgstr "Descrição do modelo"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__model_name
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__model_name
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__model_name
+msgid "Model Name"
+msgstr "Nome do modelo"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "My Changes"
+msgstr "Minhas alterações"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__new_value
+msgid "New Value"
+msgstr "Valor novo"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/base.py:0
+msgid "No"
+msgstr "Não"
+
+#. module: field_audit_trail
+#: model_terms:ir.actions.act_window,help:field_audit_trail.action_field_audit_log
+#: model_terms:ir.actions.act_window,help:field_audit_trail.action_field_audit_log_line
+msgid "No change recorded yet"
+msgstr "Nenhuma alteração registrada ainda"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__notes
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid "Notes"
+msgstr "Observações"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__line_count
+msgid "Number of Changes"
+msgstr "Número de alterações"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__old_value
+msgid "Old Value"
+msgstr "Valor antigo"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_log.py:0
+msgid "Only audit managers can delete audit logs."
+msgstr "Apenas gerentes de auditoria podem excluir registros de auditoria."
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/base.py:0
+msgid "Only audit viewers can see the history of a record."
+msgstr ""
+"Apenas visualizadores de auditoria podem ver o histórico de um registro."
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__group_ids
+msgid "Only for Users in Groups"
+msgstr "Somente para usuários dos grupos"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_list
+msgid "Open"
+msgstr "Abrir"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_form
+msgid "Open Record"
+msgstr "Abrir registro"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+msgid "Operation"
+msgstr "Operação"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__origin
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__origin
+msgid "Origin"
+msgstr "Origem"
+
+#. module: field_audit_trail
+#: model_terms:ir.actions.act_window,help:field_audit_trail.action_field_audit_rule
+msgid ""
+"Pick a model and the fields to watch. From then on every creation, update "
+"and deletion is recorded with the old and new values."
+msgstr ""
+"Escolha um modelo e os campos a monitorar. A partir daí, cada criação, "
+"atualização e exclusão é registrada com os valores antigo e novo."
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__res_name
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__res_name
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_form
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_list
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Record"
+msgstr "Registro"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__res_id
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__res_id
+msgid "Record ID"
+msgstr "ID do registro"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid "Retention"
+msgstr "Retenção"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__retention_days
+msgid "Retention (days)"
+msgstr "Retenção (dias)"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__rule_id
+msgid "Rule"
+msgstr "Regra"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Scheduled Actions"
+msgstr "Ações agendadas"
+
+#. module: field_audit_trail
+#: model:ir.model.fields.selection,name:field_audit_trail.selection__field_audit_log__origin__cron
+msgid "Scheduled action"
+msgstr "Ação agendada"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_rule__sequence
+msgid "Sequence"
+msgstr "Sequência"
+
+#. module: field_audit_trail
+#: model:ir.model.fields.selection,name:field_audit_trail.selection__field_audit_log__origin__server
+msgid "Server code"
+msgstr "Código no servidor"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,help:field_audit_trail.field_field_audit_rule__log_unlink
+msgid "Stores a snapshot of the watched fields when a record is deleted."
+msgstr ""
+"Guarda uma cópia dos campos monitorados quando um registro é excluído."
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_rule.py:0
+msgid "The fields %s cannot be audited (secrets and one2many lists)."
+msgstr "Os campos %s não podem ser auditados (segredos e listas one2many)."
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_rule.py:0
+msgid "The fields %s do not belong to %s."
+msgstr "Os campos %s não pertencem a %s."
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_rule.py:0
+msgid "The model %s cannot be audited."
+msgstr "O modelo %s não pode ser auditado."
+
+#. module: field_audit_trail
+#: model:ir.model.constraint,message:field_audit_trail.constraint_field_audit_rule_check_retention
+msgid "The retention cannot be negative."
+msgstr "A retenção não pode ser negativa."
+
+#. module: field_audit_trail
+#: model:ir.model.constraint,message:field_audit_trail.constraint_field_audit_rule_unique_model
+msgid "There is already an audit rule for this model (it may be archived)."
+msgstr ""
+"Já existe uma regra de auditoria para este modelo (ela pode estar "
+"arquivada)."
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_log.py:0
+msgid "This record does not exist anymore."
+msgstr "Este registro não existe mais."
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Today"
+msgstr "Hoje"
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/field_audit_rule.py:0
+msgid "Transient and abstract models cannot be audited (%s)."
+msgstr "Modelos transientes e abstratos não podem ser auditados (%s)."
+
+#. module: field_audit_trail
+#: model:ir.model.fields.selection,name:field_audit_trail.selection__field_audit_log__action__write
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Updated"
+msgstr "Atualizado"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__user_id
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log_line__user_id
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_line_search
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "User"
+msgstr "Usuário"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,field_description:field_audit_trail.field_field_audit_log__user_name
+msgid "User Name"
+msgstr "Nome do usuário"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid "Users"
+msgstr "Usuários"
+
+#. module: field_audit_trail
+#: model:res.groups,name:field_audit_trail.group_audit_viewer
+msgid "Viewer"
+msgstr "Visualizador"
+
+#. module: field_audit_trail
+#: model:ir.model.fields,help:field_audit_trail.field_field_audit_rule__all_fields
+msgid ""
+"Watch every stored field of the model, except technical fields (dates of "
+"creation and update, chatter, activities)."
+msgstr ""
+"Monitora todos os campos armazenados do modelo, exceto campos técnicos "
+"(datas de criação e atualização, chatter, atividades)."
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_log_search
+msgid "Web Interface"
+msgstr "Interface web"
+
+#. module: field_audit_trail
+#: model:ir.model.fields.selection,name:field_audit_trail.selection__field_audit_log__origin__ui
+msgid "Web interface"
+msgstr "Interface web"
+
+#. module: field_audit_trail
+#: model:ir.module.category,description:field_audit_trail.module_category_field_audit
+msgid "Who may read audit logs and who may configure the audit rules."
+msgstr ""
+"Quem pode ler os registros de auditoria e quem pode configurar as regras."
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid "Why this model is audited, who asked for it..."
+msgstr "Por que este modelo é auditado, quem solicitou..."
+
+#. module: field_audit_trail
+#. odoo-python
+#: code:addons/field_audit_trail/models/base.py:0
+msgid "Yes"
+msgstr "Sim"
+
+#. module: field_audit_trail
+#: model_terms:ir.ui.view,arch_db:field_audit_trail.view_field_audit_rule_form
+msgid "e.g. Customers"
+msgstr "ex.: Clientes"
