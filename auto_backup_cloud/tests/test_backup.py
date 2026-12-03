@@ -3,6 +3,7 @@ import shutil
 import tempfile
 import zipfile
 from datetime import timedelta
+from unittest import mock
 
 import pytz
 from odoo import fields
@@ -45,7 +46,16 @@ class BackupCase(TransactionCase):
 class TestBackupEngine(BackupCase):
     def test_zip_backup_with_filestore(self):
         config = self._config(folder="zip")
-        log = config._run_backup("manual")
+        created_dirs = []
+        real_mkdtemp = tempfile.mkdtemp
+
+        def tracking_mkdtemp(*args, **kwargs):
+            path = real_mkdtemp(*args, **kwargs)
+            created_dirs.append(path)
+            return path
+
+        with mock.patch.object(tempfile, "mkdtemp", tracking_mkdtemp):
+            log = config._run_backup("manual")
         self.assertEqual(log.state, "done", log.message)
         self.assertEqual(log.trigger, "manual")
         self.assertTrue(log.available)
@@ -62,9 +72,9 @@ class TestBackupEngine(BackupCase):
             self.assertIn("dump.sql", names)
             self.assertIn("manifest.json", names)
             self.assertTrue(any(n.startswith("filestore/") for n in names), "filestore missing from zip")
-        # no temp files left behind
-        leftovers = [d for d in os.listdir(tempfile.gettempdir()) if d.startswith("auto_backup_cloud_")]
-        self.assertFalse(leftovers, leftovers)
+        # the working directory of this run is cleaned up
+        self.assertTrue(created_dirs)
+        self.assertFalse([d for d in created_dirs if os.path.exists(d)], "temporary directory left behind")
 
     def test_zip_backup_without_filestore(self):
         config = self._config(folder="nofs", include_filestore=False)
