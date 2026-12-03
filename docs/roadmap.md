@@ -12,7 +12,7 @@ Ordem pensada para gerar receita cedo, com módulos de uso global e pagamento ú
 - [x] `access_control_pro` (19.0, 21 testes, validado no navegador)
 - [x] `auto_backup_cloud` (19.0, 54 testes, validado no navegador, restauração real testada)
 - [ ] `login_audit_sessions`
-- [x] `field_audit_trail` (19.0, 66 testes, validado no navegador, botão Histórico em qualquer modelo)
+- [x] `field_audit_trail` (19.0, 82 testes, validado no navegador, botão Histórico em qualquer modelo)
 - [ ] `scheduled_reports`
 - [ ] `security_pack`
 - [ ] Publicar cada um em 19.0, depois backport 18.0 e 17.0

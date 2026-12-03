@@ -30,6 +30,10 @@ fields you choose. No Studio, no XML, no code.
   user) are audited on the inheriting model as well.
 - A Python error inside the audit engine is logged and never blocks the
   business operation; database errors propagate.
+- Deletions performed by the database itself (`ondelete="cascade"` on a
+  many2one, for instance the bank accounts of a deleted contact) do not go
+  through the ORM and are therefore not logged; the deletion of the parent
+  record is.
 
 ## Usage
 
@@ -39,8 +43,10 @@ fields you choose. No Studio, no XML, no code.
 3. Open any record of that model: the **History** button lists its changes.
    Settings › Audit Trail › Audit Logs and › Changes give the global view.
 
-To disable logging for a specific operation from code, pass
-`audit_disable=True` in the context.
+To disable logging for a specific operation from server code, pass
+`audit_disable=True` in the context of a superuser environment
+(`record.sudo().with_context(audit_disable=True)`). The flag is ignored for
+regular users, so it cannot be injected through an RPC call.
 
 ## Technical notes
 
@@ -62,12 +68,15 @@ python3 odoo-bin -d <db> --addons-path=addons,/path/to/odoo-apps \
   -i field_audit_trail --test-enable --test-tags /field_audit_trail --stop-after-init
 ```
 
-66 tests: field types, no-change detection, nested creations, copies, deletions,
-inherited and custom fields, secrets, translated fields, truncation limits,
-group filter, origins (web, JSON-RPC, XML-RPC, `/json/2` with an API key,
-imports, scheduled actions), constraints, retention cron, immutability, access
-rights, multi-company rules, view injection, server action binding lifecycle,
-engine failure isolation, query-count budgets, translations.
+82 tests: field types, no-change detection, nested creations, one2many
+commands, computed fields with inverse, copies, deletions, inherited and custom
+fields, secrets, translated fields, truncation limits, group filter, origins
+(web, JSON-RPC, XML-RPC, `/json/2` with an API key, `load()` imports, scheduled
+actions), client-injected context flags, constraints, retention through the
+stored scheduled action, immutability, access rights, multi-company rules,
+export and grouping as a viewer, view injection, server action binding
+lifecycle, engine failure isolation, query-count budgets, database cascade
+limitation, translations.
 
 ## License
 

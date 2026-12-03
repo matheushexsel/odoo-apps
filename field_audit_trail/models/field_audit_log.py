@@ -94,7 +94,7 @@ class FieldAuditLog(models.Model):
             url = getattr(threading.current_thread(), "url", None)
             if url:
                 path = urlparse(url).path or ""
-        if context.get("import_file"):
+        if context.get("import_file") or context.get("fat_import"):
             return "import", ip
         if path.startswith(("/xmlrpc", "/jsonrpc", "/json/")):
             return "api", ip

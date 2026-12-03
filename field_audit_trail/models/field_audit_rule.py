@@ -224,9 +224,12 @@ class FieldAuditRule(models.Model):
         are not installed yet (first install, uninstall) and when explicitly
         disabled through the context."""
         env = self.env
-        if env.context.get("audit_disable") or env.context.get(MODULE_UNINSTALL_FLAG):
-            # explicitly disabled, or the module is being uninstalled and
-            # its tables are half dropped already
+        if env.context.get(MODULE_UNINSTALL_FLAG):
+            # the module is being uninstalled and its tables are half dropped already
+            return False
+        if env.context.get("audit_disable") and env.su:
+            # explicit opt-out for server code; the context comes from the
+            # client in RPC calls, so a plain user cannot use it
             return False
         registry = env.registry
         ready = registry.__dict__.get("_fat_table_ready")

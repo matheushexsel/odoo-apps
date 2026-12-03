@@ -62,6 +62,13 @@ class Base(models.AbstractModel):
                 self._fat_log_changes("unlink", config, names, before, {})
         return super().unlink()
 
+    @api.model
+    def load(self, fields, data):
+        # the import wizard and the ``load`` RPC both end up here: mark the
+        # operation so the logs show "Import" as origin. A private key is
+        # used because ``import_file`` changes how Odoo validates external ids.
+        return super(Base, self.with_context(fat_import=True)).load(fields, data)
+
     @contextmanager
     def _fat_guard(self, action):
         """The audit must never block the business operation: a Python error
