@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_access_control_rule_system,access.control.rule system,model_access_control_rule,base.group_system,1,1,1,1
+access_access_control_rule_field_system,access.control.rule.field system,model_access_control_rule_field,base.group_system,1,1,1,1
+access_access_control_rule_button_system,access.control.rule.button system,model_access_control_rule_button,base.group_system,1,1,1,1

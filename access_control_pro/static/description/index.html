@@ -1,0 +1,100 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Access Control Pro</h2>
+            <h3 class="oe_slogan">Hide or lock fields, buttons, menus and actions per user group. No code, no Studio.</h3>
+        </div>
+        <div class="oe_span12">
+            <img class="oe_picture oe_screenshot" src="banner.png" alt="Access Control Pro"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">The problem</h2>
+            <p class="oe_mt32">
+                Odoo groups decide whether a user can open a model, but not <em>what</em> they can
+                change on it. Locking a price, hiding a cost field, removing a "Confirm" button or an
+                "Export" option for one team normally means custom XML, a developer, or Odoo Studio.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">The solution</h2>
+        </div>
+        <div class="oe_span6">
+            <h3>Fields</h3>
+            <p>Make any field read-only, invisible or required for a group. Works in forms, lists, kanban cards and embedded sub-views (order lines, contacts of a company, ...).</p>
+            <h3>Buttons</h3>
+            <p>Click <strong>Scan buttons from views</strong>, tick the ones to hide. Header buttons, smart buttons and inline buttons alike.</p>
+            <h3>Actions</h3>
+            <p>Disable Create, Edit, Delete, Duplicate, Archive, Export and Import per group and model.</p>
+        </div>
+        <div class="oe_span6">
+            <h3>Menus</h3>
+            <p>Hide any menu, with all of its sub-menus, for the selected groups.</p>
+            <h3>Strict mode</h3>
+            <p>Optionally enforce the rules on the server too: RPC calls, imports and custom code running as the restricted user get an access error instead of silently bypassing the UI.</p>
+            <h3>Safe by design</h3>
+            <p>Administrators are exempt by default, the module can never lock its own configuration, and everything is cached per user for zero noticeable overhead.</p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Screenshots</h2>
+        </div>
+        <div class="oe_span6">
+            <img class="oe_picture oe_screenshot" src="screenshot_rule.png" alt="Rule configuration"/>
+            <p class="text-center">Rule configuration: fields, buttons, actions and menus in one place.</p>
+        </div>
+        <div class="oe_span6">
+            <img class="oe_picture oe_screenshot" src="screenshot_form.png" alt="Restricted form"/>
+            <p class="text-center">What a restricted user sees: locked fields, hidden button, no Create.</p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Setup in 2 minutes</h2>
+            <ol>
+                <li>Install the module.</li>
+                <li>Go to <strong>Settings &rsaquo; Users &amp; Companies &rsaquo; Access Control Pro</strong>.</li>
+                <li>Create a rule: pick the model and the groups it applies to.</li>
+                <li>Choose fields, buttons, actions and menus to restrict. Save.</li>
+                <li>Users of those groups see the new restrictions on their next page load.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">FAQ</h2>
+            <p><strong>Does it work on Community?</strong> Yes. It depends on <code>base</code> and <code>web</code> only.</p>
+            <p><strong>Does "invisible" hide the data from the API?</strong> No. It hides the field in views. For confidential data use strict mode for writes and field-level groups for reads.</p>
+            <p><strong>Can I lock myself out?</strong> No. Settings administrators are exempt by default and the module's own screens can never be restricted.</p>
+            <p><strong>Will it break my workflows?</strong> Not unless you enable strict mode on a field a workflow updates on behalf of the user. Keep strict mode off for those rules; the UI restrictions still apply.</p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12 text-center">
+            <h2 class="oe_slogan">Support</h2>
+            <p>Email support with a response within 24 hours on business days. Bug fixes for this Odoo version are included.</p>
+        </div>
+    </div>
+</section>

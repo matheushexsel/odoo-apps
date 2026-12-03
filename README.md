@@ -24,6 +24,12 @@ odoomodules/
 └── <nome_do_modulo>/     # um diretório por módulo (manifest, models, views, static)
 ```
 
+## Módulos
+
+| Módulo | Versão | Status | Preço (USD) |
+|--------|--------|--------|-------------|
+| [`access_control_pro`](access_control_pro/) | 19.0 | pronto para publicar | 129 |
+
 ## Documentos
 
 - [`docs/ideias-de-modulos.md`](docs/ideias-de-modulos.md): lista priorizada de módulos, com dificuldade, concorrência e preço sugerido.

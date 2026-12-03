@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_access_control_rule_form" model="ir.ui.view">
+        <field name="name">access.control.rule.form</field>
+        <field name="model">access.control.rule</field>
+        <field name="arch" type="xml">
+            <form string="Access Control Rule">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Sales users: lock prices on quotations"/></h1>
+                    </div>
+                    <group>
+                        <group string="Scope">
+                            <field name="model_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                            <field name="sequence" groups="base.group_no_one"/>
+                        </group>
+                        <group string="Who">
+                            <field name="group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="exempt_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="strict"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fields" name="fields" invisible="not model_id">
+                            <field name="field_line_ids" context="{'default_model_id': model_id}">
+                                <list editable="bottom">
+                                    <field name="model_id" column_invisible="1"/>
+                                    <field name="field_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="field_name" column_invisible="1"/>
+                                    <field name="readonly"/>
+                                    <field name="invisible"/>
+                                    <field name="required"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Buttons" name="buttons" invisible="not model_id">
+                            <div class="mb-2">
+                                <button name="action_scan_buttons" type="object" string="Scan buttons from views"
+                                        class="btn btn-secondary" icon="fa-search"/>
+                                <span class="text-muted ms-2">Loads every named button of the model's form, list and kanban views. Tick "Hide" on the ones to remove.</span>
+                            </div>
+                            <field name="button_line_ids">
+                                <list editable="bottom">
+                                    <field name="hide" widget="boolean_toggle"/>
+                                    <field name="name"/>
+                                    <field name="string"/>
+                                    <field name="button_type" optional="show"/>
+                                    <field name="view_type" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Actions" name="actions" invisible="not model_id">
+                            <group>
+                                <group string="Records">
+                                    <field name="hide_create"/>
+                                    <field name="hide_edit"/>
+                                    <field name="hide_delete"/>
+                                    <field name="hide_duplicate"/>
+                                    <field name="hide_archive"/>
+                                    <field name="readonly_all"/>
+                                </group>
+                                <group string="Data">
+                                    <field name="hide_export"/>
+                                    <field name="hide_import"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Menus" name="menus">
+                            <field name="menu_ids" nolabel="1" colspan="2">
+                                <list>
+                                    <field name="complete_name"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" nolabel="1" colspan="2" placeholder="Why does this rule exist?"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_access_control_rule_list" model="ir.ui.view">
+        <field name="name">access.control.rule.list</field>
+        <field name="model">access.control.rule</field>
+        <field name="arch" type="xml">
+            <list string="Access Control Rules">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="group_ids" widget="many2many_tags"/>
+                <field name="strict"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_access_control_rule_search" model="ir.ui.view">
+        <field name="name">access.control.rule.search</field>
+        <field name="model">access.control.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="group_ids"/>
+                <filter string="Enforced on Server" name="strict" domain="[('strict', '=', True)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter string="Model" name="group_model" context="{'group_by': 'model_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_access_control_rule" model="ir.actions.act_window">
+        <field name="name">Access Control Rules</field>
+        <field name="res_model">access.control.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first access control rule</p>
+            <p>Pick a model and a user group, then choose which fields, buttons, menus and actions that group should not see or use.</p>
+        </field>
+    </record>
+</odoo>
