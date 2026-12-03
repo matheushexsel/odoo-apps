@@ -12,3 +12,4 @@ dist/
 *.zip
 .odoo_data/
 filestore/
+.ruff_cache/
