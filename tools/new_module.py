@@ -103,7 +103,7 @@ INDEX_HTML = '''<section class="oe_container">
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("tech", help="nome técnico em snake_case, ex: br_pix_qrcode")
+    parser.add_argument("tech", help="nome técnico em snake_case com prefixo hx_, ex: hx_br_pix_qrcode")
     parser.add_argument("name", help="nome de exibição")
     parser.add_argument("--summary", default="", help="resumo de uma linha")
     args = parser.parse_args()
