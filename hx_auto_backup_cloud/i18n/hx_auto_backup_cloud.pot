@@ -1,0 +1,1079 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hx_auto_backup_cloud
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 12:16+0000\n"
+"PO-Revision-Date: 2026-12-03 12:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+msgid "%(file)s (%(size)s) uploaded in %(seconds).1f s."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_form
+msgid "(no file)"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "-----BEGIN OPENSSH PRIVATE KEY-----"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "/var/backups/odoo"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_restore__source__upload
+msgid "A backup file from my computer"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_restore__source__log
+msgid "A backup made by Auto Backup Cloud"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/wizard/auto_backup_restore.py:0
+msgid "A database named %s already exists."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__encryption_password
+msgid ""
+"AES-256 password. Keep it safe: an encrypted backup cannot be restored "
+"without it."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__local_path
+msgid "Absolute path on the Odoo server, e.g. /var/backups/odoo"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__s3_access_key
+msgid "Access Key"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__active
+msgid "Active"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Amazon S3 / S3-compatible"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_config__destination_type__s3
+msgid "Amazon S3 / S3-compatible storage"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_search
+msgid "Archived"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.actions.server,name:hx_auto_backup_cloud.ir_cron_auto_backup_ir_actions_server
+msgid "Auto Backup Cloud: run scheduled backups"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model,name:hx_auto_backup_cloud.model_auto_backup_config
+msgid "Auto Backup Configuration"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model,name:hx_auto_backup_cloud.model_auto_backup_log
+msgid "Auto Backup Log"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_search
+msgid "Available"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__available
+msgid "Available in Destination"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__log_id
+msgid "Backup"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Backup Configuration"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.actions.act_window,name:hx_auto_backup_cloud.action_auto_backup_config
+#: model:ir.ui.menu,name:hx_auto_backup_cloud.menu_auto_backup_config
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_list
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_search
+msgid "Backup Configurations"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.mail_backup_result
+msgid "Backup FAILED"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__upload_file
+msgid "Backup File"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__backup_format
+msgid "Backup Format"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_form
+msgid "Backup Log"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.actions.act_window,name:hx_auto_backup_cloud.action_auto_backup_log
+#: model:ir.ui.menu,name:hx_auto_backup_cloud.menu_auto_backup_log
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_list
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_search
+msgid "Backup Logs"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_list
+msgid "Backup Now"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+msgid "Backup done"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+msgid "Backup failed"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.mail_backup_result
+msgid "Backup succeeded"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+msgid "Backup uploaded successfully."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.ui.menu,name:hx_auto_backup_cloud.menu_auto_backup_root
+msgid "Backups"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__db_name
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_log__db_name
+msgid "Backups always cover the database this configuration lives in."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid ""
+"Backups are encrypted with AES-256 before leaving the server. Store this\n"
+"                                        password somewhere safe: without it the backups cannot be restored."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__keep_count
+msgid "Backups to Keep"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__s3_bucket
+msgid "Bucket"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/utils/destinations.py:0
+msgid "Bucket %(bucket)s is reachable and writable."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_restore_form
+msgid "Cancel"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__notify_emails
+msgid "Comma separated e-mail addresses."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__config_id
+msgid "Config"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__config_id
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.mail_backup_result
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_search
+msgid "Configuration"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/utils/destinations.py:0
+msgid "Connected to %(host)s, folder %(folder)s is writable."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+msgid "Connection failed: %s"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+msgid "Connection successful"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/wizard/auto_backup_restore.py:0
+msgid "Could not decrypt the backup: %s"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.actions.act_window,help:hx_auto_backup_cloud.action_auto_backup_config
+msgid "Create your first backup plan"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__create_uid
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__create_uid
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__create_date
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__create_date
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__db_name
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__db_name
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.mail_backup_result
+msgid "Database"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/wizard/auto_backup_restore.py:0
+msgid ""
+"Database %s has been created. Log out and pick it on the login page, or open"
+" /web?db=%s"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/wizard/auto_backup_restore.py:0
+msgid "Database restored"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_config__interval_type__days
+msgid "Days"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__destination_type
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.mail_backup_result
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Destination"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__destination_type
+msgid "Destination Type"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_restore__neutralize
+msgid ""
+"Disable outgoing e-mails, scheduled actions and external integrations in the"
+" restored database. Recommended for test copies."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__display_name
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__display_name
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_form
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_list
+msgid "Download"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.mail_backup_result
+msgid "Duration"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__duration
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_list
+msgid "Duration (s)"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__encrypt
+msgid "Encrypt Backups"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__encrypted
+msgid "Encrypted"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Encryption"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__encryption_password
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__password
+msgid "Encryption Password"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__s3_endpoint_url
+msgid "Endpoint URL"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_list
+msgid "Every"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.actions.act_window,help:hx_auto_backup_cloud.action_auto_backup_log
+msgid ""
+"Every scheduled or manual backup is recorded here with its size, duration "
+"and result."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_config__last_state__failed
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_log__state__failed
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_search
+msgid "Failed"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.mail_backup_result
+msgid "File"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__name
+msgid "File Name"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__date_end
+msgid "Finished"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__local_path
+msgid "Folder"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/utils/destinations.py:0
+msgid "Folder %(folder)s is writable."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__s3_prefix
+msgid "Folder / Prefix"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__sftp_host
+msgid "Host"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_config__interval_type__hours
+msgid "Hours"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__id
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__id
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__id
+msgid "ID"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__include_filestore
+msgid "Include Filestore"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__include_filestore
+msgid "Include attachments and documents (the filestore) in zip backups."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Internal notes about this backup plan..."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__interval_type
+msgid "Interval Type"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/wizard/auto_backup_restore.py:0
+msgid "Invalid database name. Use letters, digits, '_', '-' or '.' only."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__keep_count
+msgid ""
+"Keep only the most recent N backups in the destination. 0 keeps everything."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__last_state
+msgid "Last Result"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__last_run
+msgid "Last Run"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_search
+msgid "Last Run Failed"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__write_uid
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__write_uid
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__write_date
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__write_date
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Leave empty for Amazon S3"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__s3_endpoint_url
+msgid ""
+"Leave empty for Amazon S3. Set it for S3-compatible providers, e.g. "
+"https://s3.us-west-002.backblazeb2.com or http://minio:9000"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Local Folder"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_config__destination_type__local
+msgid "Local folder on the server"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__log_count
+msgid "Log Count"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__log_ids
+msgid "Logs"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_log__trigger__manual
+msgid "Manual"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__message
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_form
+msgid "Message"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__name
+msgid "Name"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__neutralize
+msgid "Neutralize (test copy)"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__new_db_name
+msgid "New Database Name"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__next_run
+msgid "Next Run"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.actions.act_window,help:hx_auto_backup_cloud.action_auto_backup_log
+msgid "No backup has run yet"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__notes
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Notes"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Notifications"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__notify_emails
+msgid "Notify"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__notify_on_failure
+msgid "Notify On Failure"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__notify_on_success
+msgid "Notify On Success"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/controllers/main.py:0
+msgid "Only administrators can download backups."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_restore__password
+msgid "Only needed when the backup was encrypted."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__sftp_private_key
+msgid ""
+"Optional. Paste the private key (OpenSSH, Ed25519, ECDSA or RSA) to "
+"authenticate with a key instead of a password."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__sftp_password
+msgid "Password"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__sftp_password
+msgid "Password, or passphrase of the private key."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.actions.act_window,help:hx_auto_backup_cloud.action_auto_backup_config
+msgid ""
+"Pick a destination (local folder, SFTP or S3), a schedule and how many "
+"backups to keep. Odoo takes care of the rest."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/wizard/auto_backup_restore.py:0
+msgid "Please choose the backup to restore."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+#: code:addons/hx_auto_backup_cloud/utils/destinations.py:0
+msgid "Please fill in the SFTP host and user."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+#: code:addons/hx_auto_backup_cloud/utils/destinations.py:0
+msgid "Please set the S3 bucket name."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+#: code:addons/hx_auto_backup_cloud/utils/destinations.py:0
+msgid "Please set the local folder of the destination."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/wizard/auto_backup_restore.py:0
+msgid "Please upload a backup file."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__sftp_port
+msgid "Port"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__sftp_private_key
+msgid "Private Key"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__s3_region
+msgid "Region"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__sftp_path
+msgid "Remote Folder"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+msgid "Removed %(count)s old backup(s): %(names)s"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_list
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_restore_form
+msgid "Restore"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.actions.act_window,name:hx_auto_backup_cloud.action_auto_backup_restore
+#: model:ir.ui.menu,name:hx_auto_backup_cloud.menu_auto_backup_restore
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_restore_form
+msgid "Restore a Backup"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model,name:hx_auto_backup_cloud.model_auto_backup_restore
+msgid "Restore a Backup into a New Database"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/wizard/auto_backup_restore.py:0
+msgid "Restore failed: %s"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_form
+msgid "Restore into a New Database"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Retention"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Retention & Encryption"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__interval_number
+msgid "Run Every"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid ""
+"Run a full backup of the database now? Depending on its size this can take a"
+" few minutes."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_log__state__running
+msgid "Running"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Runs"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/utils/destinations.py:0
+msgid "S3 destinations"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "SFTP Server"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/utils/destinations.py:0
+msgid "SFTP destinations"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_config__destination_type__sftp
+msgid "SFTP server"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Schedule"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_log__trigger__cron
+msgid "Scheduled"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__s3_secret_key
+msgid "Secret Key"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.mail_backup_result
+msgid "Sent by Auto Backup Cloud."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__size_human
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.mail_backup_result
+msgid "Size"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__size
+msgid "Size (bytes)"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__source
+msgid "Source"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__date_start
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.mail_backup_result
+msgid "Started"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__state
+msgid "State"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_search
+msgid "Status"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_config__last_state__done
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_log__state__done
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_log_search
+msgid "Success"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "Test Connection"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/utils/destinations.py:0
+msgid ""
+"The Python library '%(lib)s' is required for %(purpose)s. Install it on the "
+"Odoo server with: pip install %(lib)s, then restart Odoo."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/utils/destinations.py:0
+msgid "The SFTP private key could not be read: %s"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_restore_form
+msgid ""
+"The backup is restored into a <b>new</b> database. The current database is never modified.\n"
+"                    Restoring can take several minutes for large databases."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+msgid "The encryption password must be at least 8 characters long."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/wizard/auto_backup_restore.py:0
+msgid "The file is encrypted; decrypt it first."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.constraint,message:hx_auto_backup_cloud.constraint_auto_backup_config_check_keep_count
+msgid "The number of backups to keep cannot be negative."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.constraint,message:hx_auto_backup_cloud.constraint_auto_backup_config_check_interval
+msgid "The schedule interval must be greater than zero."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_config__next_run
+msgid ""
+"The scheduler (which runs every hour) starts the backup at the first run "
+"after this date."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid ""
+"The scheduler checks every hour for due backups. Set <b>Next Run</b> to the\n"
+"                                        time of day you want backups to happen (e.g. 02:00) and they will repeat at\n"
+"                                        that time every interval."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/wizard/auto_backup_restore.py:0
+msgid "This backup is encrypted. Please enter its password."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_log.py:0
+msgid "This backup is not available in its destination anymore."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_log__trigger
+msgid "Trigger"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,help:hx_auto_backup_cloud.field_auto_backup_log__available
+msgid "Unchecked once the file has been removed by the retention policy."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/utils/destinations.py:0
+msgid "Unknown destination type: %s"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_restore__upload_filename
+msgid "Upload Filename"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields,field_description:hx_auto_backup_cloud.field_auto_backup_config__sftp_user
+msgid "User"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_config__interval_type__weeks
+msgid "Weeks"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "What"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/wizard/auto_backup_restore.py:0
+msgid "You cannot overwrite the current database. Choose a new name."
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_config__backup_format__zip
+msgid "Zip (SQL dump + filestore, restorable from Odoo)"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+msgid "[Odoo] BACKUP FAILED: %(name)s"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#. odoo-python
+#: code:addons/hx_auto_backup_cloud/models/auto_backup_config.py:0
+msgid "[Odoo] Backup succeeded: %(name)s"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "admin@example.com, ops@example.com"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_config_form
+msgid "e.g. Nightly backup to S3"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.view_auto_backup_restore_form
+msgid "e.g. mycompany_test"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model:ir.model.fields.selection,name:hx_auto_backup_cloud.selection__auto_backup_config__backup_format__dump
+msgid "pg_dump custom format (database only)"
+msgstr ""
+
+#. module: hx_auto_backup_cloud
+#: model_terms:ir.ui.view,arch_db:hx_auto_backup_cloud.mail_backup_result
+msgid "s"
+msgstr ""

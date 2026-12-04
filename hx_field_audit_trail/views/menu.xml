@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_field_audit_root" name="Audit Trail" parent="base.menu_administration" sequence="61" groups="hx_field_audit_trail.group_audit_viewer"/>
+    <menuitem id="menu_field_audit_log" name="Audit Logs" parent="menu_field_audit_root" action="action_field_audit_log" sequence="10"/>
+    <menuitem id="menu_field_audit_log_line" name="Changes" parent="menu_field_audit_root" action="action_field_audit_log_line" sequence="20"/>
+    <menuitem id="menu_field_audit_rule" name="Audit Rules" parent="menu_field_audit_root" action="action_field_audit_rule" sequence="30" groups="hx_field_audit_trail.group_audit_manager"/>
+</odoo>

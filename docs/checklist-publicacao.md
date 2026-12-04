@@ -14,7 +14,7 @@
 - [ ] Não clonar app Enterprise. Não alterar portal vs. interno nem a verificação de assinatura Enterprise.
 - [ ] Instalável só copiando a pasta para o addons path.
 - [ ] Se usar serviço externo, declarar na descrição e no manifesto e pedir opt-in.
-- [ ] Mesmo nome técnico em todas as versões do Odoo.
+- [ ] Mesmo nome técnico em todas as versões do Odoo, com o prefixo `hx_` (a loja recusa um nome já usado por outro vendedor na série).
 - [ ] Ícone e capa presentes, descrição em HTML (critérios de pontuação 5/5).
 
 ## Código

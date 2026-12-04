@@ -29,8 +29,10 @@ odoo-apps/
 | Módulo | Versão | Status | Preço (USD) |
 |--------|--------|--------|-------------|
 | [`access_control_pro`](access_control_pro/) | 19.0 | pronto para publicar | 49.90 |
-| [`auto_backup_cloud`](auto_backup_cloud/) | 19.0 | pronto para publicar | 69.00 |
-| [`field_audit_trail`](field_audit_trail/) | 19.0 | pronto para publicar | 59.00 |
+| [`hx_auto_backup_cloud`](hx_auto_backup_cloud/) | 19.0 | pronto para publicar | 69.00 |
+| [`hx_field_audit_trail`](hx_field_audit_trail/) | 19.0 | pronto para publicar | 59.00 |
+
+Os nomes técnicos levam o prefixo `hx_`: a App Store recusa um nome que já pertença a outro vendedor na mesma série (foi o caso de `auto_backup_cloud` e `field_audit_trail`), e o prefixo evita a colisão de uma vez. O nome exibido na loja (`name` do manifest) não leva prefixo.
 
 ## Documentos
 

@@ -10,12 +10,13 @@ Ordem pensada para gerar receita cedo, com módulos de uso global e pagamento ú
 
 ## Fase 1: Admin Toolkit (6 a 8 semanas)
 - [x] `access_control_pro` (19.0, 21 testes, validado no navegador)
-- [x] `auto_backup_cloud` (19.0, 54 testes, validado no navegador, restauração real testada)
+- [x] `hx_auto_backup_cloud` (19.0, 54 testes, validado no navegador, restauração real testada)
 - [ ] `login_audit_sessions`
-- [x] `field_audit_trail` (19.0, 82 testes, validado no navegador, botão Histórico em qualquer modelo)
+- [x] `hx_field_audit_trail` (19.0, 82 testes, validado no navegador, botão Histórico em qualquer modelo)
 - [ ] `scheduled_reports`
 - [ ] `security_pack`
 - [ ] Publicar cada um em 19.0, depois backport 18.0 e 17.0
+- [x] Prefixo `hx_` nos nomes técnicos novos (a loja recusou `auto_backup_cloud` e `field_audit_trail` por já existirem em outro repositório)
 
 ## Fase 2: lacunas do Enterprise (8 a 10 semanas)
 - [ ] `ai_assistant` (chave própria do cliente)
